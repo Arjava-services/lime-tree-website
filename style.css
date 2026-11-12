@@ -604,7 +604,11 @@ body.home-page {
     background: radial-gradient(ellipse 75% 68% at 50% 50%, #FFFFFF 0%, #FFFFFF 36%, rgba(255, 255, 255, 0.96) 52%, rgba(255, 255, 255, 0.45) 72%, rgba(255, 255, 255, 0) 90%);
   }
 
-  .home-page .site-header {
+  .home-page .site-header,
+  .brand-page-riyaa .site-header,
+  .brand-page-glow .site-header,
+  .brand-page-earkart .site-header,
+  .orders-page .site-header {
     background: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -612,7 +616,11 @@ body.home-page {
     box-shadow: none;
   }
 
-  .home-page .site-header.scrolled {
+  .home-page .site-header.scrolled,
+  .brand-page-riyaa .site-header.scrolled,
+  .brand-page-glow .site-header.scrolled,
+  .brand-page-earkart .site-header.scrolled,
+  .orders-page .site-header.scrolled {
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -626,27 +634,47 @@ body.home-page {
     min-height: calc(100vh - 4.5rem);
   }
 
-  .home-page .header-search input {
+  .home-page .header-search input,
+  .brand-page-riyaa .header-search input,
+  .brand-page-glow .header-search input,
+  .brand-page-earkart .header-search input,
+  .orders-page .header-search input {
     background: #FFFFFF;
     border: 1px solid var(--color-leaf-border);
     box-shadow: 0 2px 10px rgba(54, 83, 20, 0.06);
   }
 
   .home-page .header-helpline-pill,
-  .home-page .header-helpline-btn {
+  .home-page .header-helpline-btn,
+  .brand-page-riyaa .header-helpline-pill,
+  .brand-page-riyaa .header-helpline-btn,
+  .brand-page-glow .header-helpline-pill,
+  .brand-page-glow .header-helpline-btn,
+  .brand-page-earkart .header-helpline-pill,
+  .brand-page-earkart .header-helpline-btn,
+  .orders-page .header-helpline-pill,
+  .orders-page .header-helpline-btn {
     background: #FFFFFF;
     border: 1px solid var(--color-leaf-border);
     box-shadow: 0 2px 10px rgba(54, 83, 20, 0.06);
   }
 
   /* Soft ethereal white fog / luminous mist behind the top-left header logo */
-  .home-page .site-header .brand-logo {
+  .home-page .site-header .brand-logo,
+  .brand-page-riyaa .site-header .brand-logo,
+  .brand-page-glow .site-header .brand-logo,
+  .brand-page-earkart .site-header .brand-logo,
+  .orders-page .site-header .brand-logo {
     position: relative;
     display: inline-flex;
     align-items: center;
   }
 
-  .home-page .site-header .brand-logo::before {
+  .home-page .site-header .brand-logo::before,
+  .brand-page-riyaa .site-header .brand-logo::before,
+  .brand-page-glow .site-header .brand-logo::before,
+  .brand-page-earkart .site-header .brand-logo::before,
+  .orders-page .site-header .brand-logo::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -671,33 +699,57 @@ body.home-page {
     animation: fogBreatheLeft 6s ease-in-out infinite alternate;
   }
 
-  .home-page .site-header .brand-logo:hover::before {
+  .home-page .site-header .brand-logo:hover::before,
+  .brand-page-riyaa .site-header .brand-logo:hover::before,
+  .brand-page-glow .site-header .brand-logo:hover::before,
+  .brand-page-earkart .site-header .brand-logo:hover::before,
+  .orders-page .site-header .brand-logo:hover::before {
     transform: translate3d(-50%, -50%, 0) scale(1.12);
   }
 
-  .home-page .site-header .brand-logo .site-logo-img {
+  .home-page .site-header .brand-logo .site-logo-img,
+  .brand-page-riyaa .site-header .brand-logo .site-logo-img,
+  .brand-page-glow .site-header .brand-logo .site-logo-img,
+  .brand-page-earkart .site-header .brand-logo .site-logo-img,
+  .orders-page .site-header .brand-logo .site-logo-img {
     position: relative;
     z-index: 1;
     filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.95));
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
   }
 
-  .home-page .site-header .brand-logo:hover .site-logo-img {
+  .home-page .site-header .brand-logo:hover .site-logo-img,
+  .brand-page-riyaa .site-header .brand-logo:hover .site-logo-img,
+  .brand-page-glow .site-header .brand-logo:hover .site-logo-img,
+  .brand-page-earkart .site-header .brand-logo:hover .site-logo-img,
+  .orders-page .site-header .brand-logo:hover .site-logo-img {
     transform: scale(1.04);
     filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 1));
   }
 
-  .home-page .site-header.scrolled .brand-logo::before {
+  .home-page .site-header.scrolled .brand-logo::before,
+  .brand-page-riyaa .site-header.scrolled .brand-logo::before,
+  .brand-page-glow .site-header.scrolled .brand-logo::before,
+  .brand-page-earkart .site-header.scrolled .brand-logo::before,
+  .orders-page .site-header.scrolled .brand-logo::before {
     opacity: 0.35;
     animation: none;
   }
 
   /* Soft ethereal white fog / luminous mist behind the top-right header action icons */
-  .home-page .site-header .header-actions {
+  .home-page .site-header .header-actions,
+  .brand-page-riyaa .site-header .header-actions,
+  .brand-page-glow .site-header .header-actions,
+  .brand-page-earkart .site-header .header-actions,
+  .orders-page .site-header .header-actions {
     position: relative;
   }
 
-  .home-page .site-header .header-actions::before {
+  .home-page .site-header .header-actions::before,
+  .brand-page-riyaa .site-header .header-actions::before,
+  .brand-page-glow .site-header .header-actions::before,
+  .brand-page-earkart .site-header .header-actions::before,
+  .orders-page .site-header .header-actions::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -722,23 +774,39 @@ body.home-page {
     animation: fogBreatheRight 6.8s ease-in-out infinite alternate;
   }
 
-  .home-page .site-header .header-actions:hover::before {
+  .home-page .site-header .header-actions:hover::before,
+  .brand-page-riyaa .site-header .header-actions:hover::before,
+  .brand-page-glow .site-header .header-actions:hover::before,
+  .brand-page-earkart .site-header .header-actions:hover::before,
+  .orders-page .site-header .header-actions:hover::before {
     transform: translate3d(-50%, -50%, 0) scale(1.1);
   }
 
-  .home-page .site-header .header-actions .action-btn {
+  .home-page .site-header .header-actions .action-btn,
+  .brand-page-riyaa .site-header .header-actions .action-btn,
+  .brand-page-glow .site-header .header-actions .action-btn,
+  .brand-page-earkart .site-header .header-actions .action-btn,
+  .orders-page .site-header .header-actions .action-btn {
     position: relative;
     z-index: 1;
     filter: drop-shadow(0 1px 6px rgba(255, 255, 255, 0.95));
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color var(--transition-fast), color var(--transition-fast), filter 0.25s ease;
   }
 
-  .home-page .site-header .header-actions .action-btn:hover {
+  .home-page .site-header .header-actions .action-btn:hover,
+  .brand-page-riyaa .site-header .header-actions .action-btn:hover,
+  .brand-page-glow .site-header .header-actions .action-btn:hover,
+  .brand-page-earkart .site-header .header-actions .action-btn:hover,
+  .orders-page .site-header .header-actions .action-btn:hover {
     transform: translateY(-2px) scale(1.1);
     filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 1));
   }
 
-  .home-page .site-header.scrolled .header-actions::before {
+  .home-page .site-header.scrolled .header-actions::before,
+  .brand-page-riyaa .site-header.scrolled .header-actions::before,
+  .brand-page-glow .site-header.scrolled .header-actions::before,
+  .brand-page-earkart .site-header.scrolled .header-actions::before,
+  .orders-page .site-header.scrolled .header-actions::before {
     opacity: 0.35;
     animation: none;
   }
@@ -1912,29 +1980,64 @@ body.home-page {
   overflow: visible;
 }
 
-/* Luxury Category Card Frame */
+/* LIMETREE Hero Tagline (Exact Reference Mockup) */
+.nature-hero-tagline-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0.65rem auto 1.6rem auto;
+  max-width: 620px;
+  padding: 0 1rem;
+}
+
+.hero-tagline-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91, 140, 42, 0.45), transparent);
+}
+
+.nature-hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-leaf-green);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3D SHOWROOM CARDS — LUXURY BOTANICAL LIVING DISPLAY (EXACT REFERENCE MOCKUP)
+   Clothing (Riyaa Trends), Candles (Glow Home), Jewellery (Earkart)
+   ========================================================================== */
+
+/* 3D Showroom Card Base */
 .nature-brand-card,
+.showroom-card,
 .luxury-brand-card {
   width: 100%;
   max-width: 100%;
   aspect-ratio: 1 / 1.42;
-  min-height: 475px;
-  max-height: 525px;
-  background: #FAF8F5;
-  border: 1px solid rgba(45, 59, 38, 0.08);
-  border-radius: 26px;
+  min-height: 480px;
+  max-height: 540px;
+  background: #143522;
+  border: 1.5px solid rgba(143, 175, 114, 0.45);
+  border-radius: 32px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
   position: relative;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 14px 38px rgba(35, 48, 25, 0.08), 0 3px 10px rgba(35, 48, 25, 0.04);
+  box-shadow: 0 16px 42px rgba(45, 65, 30, 0.12), 0 4px 14px rgba(45, 65, 30, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.35);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.4s ease;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
   isolation: isolate;
+  will-change: transform, box-shadow;
 }
 
 /* Smooth static load - No jumping, bouncing, or leaping on page load */
@@ -1951,332 +2054,109 @@ body.home-page {
   transform: none;
 }
 
-/* Lift on hover with deep subtle shadow */
+/* Lift on hover with deep subtle shadow & highlight glow */
 .nature-brand-card:hover,
-.nature-brand-card:focus-visible {
-  transform: translateY(-8px);
-  border-color: rgba(70, 95, 45, 0.25);
-  box-shadow: 0 24px 50px rgba(35, 48, 25, 0.15), 0 6px 18px rgba(35, 48, 25, 0.06);
+.showroom-card:hover,
+.nature-brand-card:focus-visible,
+.showroom-card:focus-visible {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(143, 175, 114, 0.9);
+  box-shadow: 0 24px 55px rgba(45, 65, 30, 0.22), 0 0 28px rgba(143, 175, 114, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
-/* Base Photo Portals */
-.luxury-portal-frame,
-.card-arch-portal {
-  position: absolute;
-  overflow: hidden;
-  z-index: 1;
-  background: #EFECE6;
-  display: block !important;
+.nature-brand-card:active,
+.showroom-card:active {
+  transform: translateY(-3px) scale(1.01);
 }
 
-/* Card 1: Clothing Organic Curved Portal */
-.card-clothing .luxury-portal-frame,
-.card-clothing .card-arch-portal {
-  top: 0;
-  right: 0;
-  width: 68%;
-  height: 66%;
-  border-radius: 105px 26px 0 80px;
-  overflow: hidden;
-  z-index: 1;
-  display: block !important;
-}
-
-/* Card 2: Scented Candles Full-Bleed Portal */
-.card-candles {
-  background: #46591A;
-}
-
-.card-candles .luxury-portal-frame.full-bleed,
-.card-candles .card-arch-portal {
-  inset: 0;
+/* Internal Card Canvas & Media Wrapper */
+.showroom-card-inner {
+  position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 26px;
+  border-radius: 30px;
   overflow: hidden;
-  z-index: 1;
-  display: block !important;
+  background: #143522;
 }
 
-/* Card 3: Jewellery Architectural Arch Portal */
-.card-jewellery .luxury-portal-frame.portal-arch,
-.card-jewellery .card-arch-portal {
-  top: 0;
-  right: 0;
-  width: 68%;
-  height: 66%;
-  border-radius: 105px 26px 0 80px;
-  overflow: hidden;
-  z-index: 1;
-  display: block !important;
-}
-
-/* High-Quality Images inside Portals */
-.luxury-card-img,
-.card-arch-img {
+/* High-Resolution 3D Showroom Image */
+.showroom-card-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
-  will-change: transform;
-  transform: scale(1.02) translate3d(var(--arch-hover-x, 0px), calc(var(--arch-scroll-y, 0px) + var(--arch-hover-y, 0px)), 0);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.01);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
-.nature-brand-card:hover .luxury-card-img,
-.nature-brand-card:hover .card-arch-img {
-  transform: scale(1.08) translate3d(var(--arch-hover-x, 0px), calc(var(--arch-scroll-y, 0px) + var(--arch-hover-y, 0px)), 0);
+.nature-brand-card:hover .showroom-card-image,
+.showroom-card:hover .showroom-card-image {
+  transform: scale(1.045);
 }
 
-/* Dark Olive-Green Gradient Overlays at bottom of images */
-.luxury-gradient-overlay {
+/* Specular Glare & Lighting Sheen */
+.showroom-card-glare {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(35, 48, 25, 0.65) 0%, rgba(35, 48, 25, 0.2) 38%, transparent 68%);
   pointer-events: none;
   z-index: 2;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%, rgba(255, 255, 255, 0.04) 100%);
   transition: opacity 0.4s ease;
 }
 
-.luxury-gradient-overlay.overlay-candles {
-  background: linear-gradient(to top, rgba(20, 28, 15, 0.94) 0%, rgba(20, 28, 15, 0.58) 45%, rgba(20, 28, 15, 0.18) 75%, transparent 100%);
+.nature-brand-card:hover .showroom-card-glare,
+.showroom-card:hover .showroom-card-glare {
+  opacity: 0.9;
 }
 
-/* Top Editorial Sections (Left Side of Card 1 & Card 3) */
-.luxury-top-editorial {
+/* Interactive CTA Hotspot Pill (Matching exact mockup placement) */
+.showroom-pod-hotspot {
   position: absolute;
-  top: 1.15rem;
   left: 1.15rem;
-  z-index: 3;
-  max-width: 48%;
-  pointer-events: none;
-}
-
-/* Numbering & Lines */
-.luxury-num-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 0.35rem;
-}
-
-.luxury-num {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: #4B601C;
-}
-
-.luxury-num-v-line {
-  display: block;
-  width: 1px;
-  height: 16px;
-  background: rgba(75, 96, 28, 0.45);
-  margin-top: 4px;
-  margin-left: 5px;
-}
-
-.luxury-top-title {
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: #384A15;
-  margin: 0 0 0.2rem 0;
-  letter-spacing: -0.015em;
-}
-
-.luxury-top-sub {
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: #556B22;
-  line-height: 1.35;
-  margin: 0;
-  max-width: 105px;
-}
-
-/* Card 2 Specific: Delicate Italic Script Quote in Top-Right */
-.luxury-card-quote {
-  position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
-  z-index: 3;
-  text-align: right;
-  pointer-events: none;
-}
-
-.quote-text {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  color: #FAF8F5;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  display: block;
-}
-
-.quote-line {
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: rgba(250, 248, 245, 0.8);
-  margin-top: 4px;
-  margin-left: auto;
-}
-
-.luxury-top-num-only {
-  position: absolute;
-  top: 1.15rem;
-  left: 1.15rem;
+  bottom: 1.45rem;
   z-index: 3;
   pointer-events: none;
 }
 
-.luxury-num-light {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: rgba(250, 248, 245, 0.75);
-}
-
-/* Bottom Dark Olive-Green Overlay Module (On ALL 3 Cards) */
-.luxury-bottom-overlay-box {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(150deg, #5B7222 0%, #46591A 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 20px 20px 24px 24px;
-  padding: 0.9rem 1.15rem 1.05rem 1.15rem;
-  z-index: 4;
-  box-sizing: border-box;
-  color: #FAF8F5;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
-}
-
-.luxury-overlay-kicker {
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #E8EEB8;
-  margin-bottom: 0.2rem;
-  display: block;
-}
-
-.luxury-overlay-brand {
-  font-family: var(--font-heading);
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: #FAF8F5;
-  margin: 0 0 0.18rem 0;
-  letter-spacing: -0.015em;
-}
-
-.luxury-overlay-desc {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 0.75rem 0;
-  line-height: 1.35;
-}
-
-.luxury-overlay-action-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  width: 100%;
-}
-
-/* Shop Now Pill Button with Arrow Icon */
-.luxury-overlay-btn-pill {
+.showroom-hotspot-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.44rem 0.95rem;
+  gap: 0.45rem;
+  padding: 0.42rem 0.98rem;
   border-radius: var(--radius-pill);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(20, 50, 25, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #FAF8F5;
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-  text-decoration: none;
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(4px);
 }
 
-.nature-brand-card:hover .luxury-overlay-btn-pill {
-  background: #FFFFFF;
-  color: #46591A;
-  border-color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+.nature-brand-card:hover .showroom-hotspot-btn,
+.showroom-card:hover .showroom-hotspot-btn {
+  opacity: 1;
+  transform: translateY(0);
+  background: #283C0E;
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
-.luxury-btn-arrow {
+.showroom-hotspot-arrow {
   width: 13px;
   height: 13px;
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
-.nature-brand-card:hover .luxury-overlay-btn-pill .luxury-btn-arrow {
-  transform: translateX(4px);
-}
-
-/* White Circular Arrow Button */
-.luxury-circle-arrow-btn,
-.card-arrow-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #FAF8F5;
-  color: #46591A;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
-}
-
-.luxury-arrow-svg-dark,
-.card-arrow-svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.3s ease;
-}
-
-.nature-brand-card:hover .luxury-circle-arrow-btn,
-.nature-brand-card:hover .card-arrow-circle {
-  transform: scale(1.08);
-  background: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-}
-
-.nature-brand-card:hover .luxury-circle-arrow-btn .luxury-arrow-svg-dark,
-.nature-brand-card:hover .card-arrow-circle .card-arrow-svg {
+.nature-brand-card:hover .showroom-hotspot-arrow,
+.showroom-card:hover .showroom-hotspot-arrow {
   transform: translateX(3px);
-}
-
-/* Legacy Card Elements compatibility */
-.card-pill-body {
-  display: none;
-}
-.card-badge-circle {
-  display: none;
 }
 
 /* Animations */
@@ -2490,6 +2370,7 @@ body.home-page {
   }
 
   .nature-brand-card,
+  .showroom-card,
   .luxury-brand-card {
     flex: 0 0 min(78vw, 290px);
     width: min(78vw, 290px);
@@ -5388,8 +5269,12 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     -webkit-backdrop-filter: blur(14px);
   }
 
-  /* Seamless transparent header on Homepage Mobile */
-  .home-page .site-header {
+  /* Seamless transparent header on Mobile */
+  .home-page .site-header,
+  .brand-page-riyaa .site-header,
+  .brand-page-glow .site-header,
+  .brand-page-earkart .site-header,
+  .orders-page .site-header {
     background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -5397,7 +5282,11 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     box-shadow: none !important;
   }
 
-  .home-page .site-header.scrolled {
+  .home-page .site-header.scrolled,
+  .brand-page-riyaa .site-header.scrolled,
+  .brand-page-glow .site-header.scrolled,
+  .brand-page-earkart .site-header.scrolled,
+  .orders-page .site-header.scrolled {
     background: rgba(255, 255, 255, 0.94) !important;
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
@@ -5529,12 +5418,20 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     line-height: 1;
   }
 
-  /* Homepage Mobile: White Fog on Logo */
-  .home-page .site-header .brand-logo {
+  /* Mobile: White Fog on Logo */
+  .home-page .site-header .brand-logo,
+  .brand-page-riyaa .site-header .brand-logo,
+  .brand-page-glow .site-header .brand-logo,
+  .brand-page-earkart .site-header .brand-logo,
+  .orders-page .site-header .brand-logo {
     position: relative !important;
   }
 
-  .home-page .site-header .brand-logo::before {
+  .home-page .site-header .brand-logo::before,
+  .brand-page-riyaa .site-header .brand-logo::before,
+  .brand-page-glow .site-header .brand-logo::before,
+  .brand-page-earkart .site-header .brand-logo::before,
+  .orders-page .site-header .brand-logo::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -5558,19 +5455,31 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     animation: fogBreatheLeft 6s ease-in-out infinite alternate;
   }
 
-  .home-page .site-header .brand-logo .site-logo-img {
+  .home-page .site-header .brand-logo .site-logo-img,
+  .brand-page-riyaa .site-header .brand-logo .site-logo-img,
+  .brand-page-glow .site-header .brand-logo .site-logo-img,
+  .brand-page-earkart .site-header .brand-logo .site-logo-img,
+  .orders-page .site-header .brand-logo .site-logo-img {
     position: relative;
     z-index: 1;
     filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.95));
   }
 
-  /* Homepage Mobile: White Fog on Header Actions & Circular Matching Menu Button */
-  .home-page .site-header .header-actions {
+  /* Mobile: White Fog on Header Actions & Circular Matching Menu Button */
+  .home-page .site-header .header-actions,
+  .brand-page-riyaa .site-header .header-actions,
+  .brand-page-glow .site-header .header-actions,
+  .brand-page-earkart .site-header .header-actions,
+  .orders-page .site-header .header-actions {
     position: relative !important;
     gap: 0.35rem;
   }
 
-  .home-page .site-header .header-actions::before {
+  .home-page .site-header .header-actions::before,
+  .brand-page-riyaa .site-header .header-actions::before,
+  .brand-page-glow .site-header .header-actions::before,
+  .brand-page-earkart .site-header .header-actions::before,
+  .orders-page .site-header .header-actions::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -5594,13 +5503,21 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     animation: fogBreatheRight 6.8s ease-in-out infinite alternate;
   }
 
-  .home-page .site-header .header-actions .action-btn {
+  .home-page .site-header .header-actions .action-btn,
+  .brand-page-riyaa .site-header .header-actions .action-btn,
+  .brand-page-glow .site-header .header-actions .action-btn,
+  .brand-page-earkart .site-header .header-actions .action-btn,
+  .orders-page .site-header .header-actions .action-btn {
     position: relative;
     z-index: 1;
     filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.95));
   }
 
-  .home-page .mobile-menu-toggle-btn {
+  .home-page .mobile-menu-toggle-btn,
+  .brand-page-riyaa .mobile-menu-toggle-btn,
+  .brand-page-glow .mobile-menu-toggle-btn,
+  .brand-page-earkart .mobile-menu-toggle-btn,
+  .orders-page .mobile-menu-toggle-btn {
     position: relative;
     z-index: 1;
     width: 2.15rem;
@@ -5610,12 +5527,24 @@ body.scroll-animate-ready .reveal-slide-right.is-revealed {
     filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.95));
   }
 
-  .home-page .mobile-menu-toggle-btn .menu-text {
+  .home-page .mobile-menu-toggle-btn .menu-text,
+  .brand-page-riyaa .mobile-menu-toggle-btn .menu-text,
+  .brand-page-glow .mobile-menu-toggle-btn .menu-text,
+  .brand-page-earkart .mobile-menu-toggle-btn .menu-text,
+  .orders-page .mobile-menu-toggle-btn .menu-text {
     display: none !important;
   }
 
   .home-page .site-header.scrolled .brand-logo::before,
-  .home-page .site-header.scrolled .header-actions::before {
+  .home-page .site-header.scrolled .header-actions::before,
+  .brand-page-riyaa .site-header.scrolled .brand-logo::before,
+  .brand-page-riyaa .site-header.scrolled .header-actions::before,
+  .brand-page-glow .site-header.scrolled .brand-logo::before,
+  .brand-page-glow .site-header.scrolled .header-actions::before,
+  .brand-page-earkart .site-header.scrolled .brand-logo::before,
+  .brand-page-earkart .site-header.scrolled .header-actions::before,
+  .orders-page .site-header.scrolled .brand-logo::before,
+  .orders-page .site-header.scrolled .header-actions::before {
     opacity: 0.35;
     animation: none;
   }
@@ -6264,39 +6193,102 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed {
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Brand Decorative Parallax Elements */
+/* Living Botanical Swaying Leaves behind Product Cards */
 .brand-parallax-deco {
   position: absolute;
   pointer-events: none;
   z-index: 0;
   mix-blend-mode: multiply;
-  opacity: 0.10;
+  opacity: 0.38;
   user-select: none;
-  max-width: 260px;
   will-change: transform;
-  transform: translate3d(0, var(--parallax-y, 0px), 0);
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 4px 16px rgba(45, 65, 30, 0.08));
+  transition: opacity 0.3s ease;
 }
 
 .brand-deco-tl {
-  top: 1rem;
-  left: -2rem;
-  width: 240px;
+  top: -10px;
+  left: -2.5rem;
+  width: 320px;
+  max-width: 28vw;
+  transform-origin: top left;
+  animation: leafWindSwayTL 8s ease-in-out infinite alternate;
 }
+
 .brand-deco-tr {
-  top: 2rem;
-  right: -2rem;
-  width: 260px;
+  top: 10px;
+  right: -2.5rem;
+  width: 340px;
+  max-width: 30vw;
+  transform-origin: top right;
+  animation: leafWindSwayTR 9.5s ease-in-out infinite alternate;
 }
+
 .brand-deco-bl {
-  bottom: 2rem;
-  left: -1rem;
-  width: 200px;
+  top: 40%;
+  left: -3rem;
+  width: 290px;
+  max-width: 26vw;
+  transform-origin: center left;
+  animation: leafWindSwayBL 8.5s ease-in-out infinite alternate;
 }
+
 .brand-deco-br {
-  bottom: 2rem;
-  right: -1rem;
-  width: 220px;
+  top: 46%;
+  right: -3rem;
+  width: 310px;
+  max-width: 28vw;
+  transform-origin: center right;
+  animation: leafWindSwayBR 10s ease-in-out infinite alternate;
+}
+
+@media (max-width: 768px) {
+  .brand-parallax-deco {
+    opacity: 0.22;
+  }
+  .brand-deco-tl {
+    width: 170px;
+    left: -1.5rem;
+    top: 0;
+  }
+  .brand-deco-tr {
+    width: 180px;
+    right: -1.5rem;
+    top: 0;
+  }
+  .brand-deco-bl {
+    width: 160px;
+    left: -1.5rem;
+    top: 55%;
+  }
+  .brand-deco-br {
+    width: 170px;
+    right: -1.5rem;
+    top: 60%;
+  }
+}
+
+/* Brand Pages Botanical Canvas styling */
+body.brand-page-riyaa,
+body.brand-page-glow,
+body.brand-page-earkart,
+body.orders-page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-bg-base);
+}
+
+.brand-page-riyaa .botanical-vignette-layer,
+.brand-page-glow .botanical-vignette-layer,
+.brand-page-earkart .botanical-vignette-layer,
+.orders-page .botanical-vignette-layer {
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, 
+    rgba(248, 245, 232, 0.94) 0%, 
+    rgba(248, 245, 232, 0.88) 35%, 
+    rgba(248, 245, 232, 0.58) 65%, 
+    rgba(248, 245, 232, 0.22) 88%, 
+    transparent 100%);
 }
 
 /* Ensure boutique catalog has relative positioning for decorative elements */
@@ -7767,11 +7759,13 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed {
 }
 
 
-/* Hide any standalone corner photo cutouts permanently */
+/* Hide any standalone photo cutouts permanently (single seamless background only) */
+.brand-parallax-deco,
 .nature-leaf-corner {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 @keyframes naturalLeafSwayFull {
