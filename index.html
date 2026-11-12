@@ -150,55 +150,31 @@
         <!-- 1. Clothing (Riyaa Trends) -->
         <a href="riyaa-trends.html" class="nature-brand-card showroom-card card-clothing" id="cardRiyaaTrends" role="group" aria-roledescription="slide" aria-label="1 of 3: Clothing by Riyaa Trends — Timeless styles for every you">
           <div class="showroom-card-inner">
-            <img src="assets/showroom-card-clothing.jpg" alt="Riyaa Trends — Luxury Botanical Clothing Collection" class="showroom-card-image" width="690" height="980" loading="eager" decoding="async" />
+            <img src="assets/luxury-card-riyaa-showcase.jpg" alt="Riyaa Trends — Clothing. Timeless styles for every you" class="showroom-card-image" width="800" height="1050" loading="eager" decoding="async" />
             <div class="showroom-card-glare" aria-hidden="true"></div>
-            <!-- Glass Pod CTA Overlay matching mockup layout -->
-            <div class="showroom-pod-hotspot" aria-hidden="true">
-              <span class="showroom-hotspot-btn">
-                Shop Now
-                <svg viewBox="0 0 24 24" class="showroom-hotspot-arrow" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
+            <div class="showroom-card-rim" aria-hidden="true"></div>
           </div>
+          <span class="sr-only">01 | Clothing by Riyaa Trends. Timeless styles for every you. Shop Now.</span>
         </a>
 
         <!-- 2. Scented Candles (Glow Home) -->
         <a href="glow-home.html" class="nature-brand-card showroom-card card-candles" id="cardGlowHome" role="group" aria-roledescription="slide" aria-label="2 of 3: Scented Candles by Glow Home — Calm and comfort in every glow">
           <div class="showroom-card-inner">
-            <img src="assets/showroom-card-candle.jpg" alt="Glow Home — Scented Botanical Candles" class="showroom-card-image" width="670" height="980" loading="eager" decoding="async" />
+            <img src="assets/luxury-card-glow-showcase.jpg" alt="Glow Home — Scented Candles. Calm and comfort in every glow" class="showroom-card-image" width="800" height="1050" loading="eager" decoding="async" />
             <div class="showroom-card-glare" aria-hidden="true"></div>
-            <!-- Glass Pod CTA Overlay matching mockup layout -->
-            <div class="showroom-pod-hotspot" aria-hidden="true">
-              <span class="showroom-hotspot-btn">
-                Shop Now
-                <svg viewBox="0 0 24 24" class="showroom-hotspot-arrow" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
+            <div class="showroom-card-rim" aria-hidden="true"></div>
           </div>
+          <span class="sr-only">02 | Scented Candles by Glow Home. Calm and comfort in every glow. Shop Now.</span>
         </a>
 
         <!-- 3. Jewellery (Earkart) -->
         <a href="earkart.html" class="nature-brand-card showroom-card card-jewellery" id="cardEarkart" role="group" aria-roledescription="slide" aria-label="3 of 3: Handcrafted Jewellery by Earkart — Elegant designs for you">
           <div class="showroom-card-inner">
-            <img src="assets/showroom-card-jewellery.jpg" alt="Earkart — Handcrafted Artisanal Jewellery" class="showroom-card-image" width="660" height="980" loading="eager" decoding="async" />
+            <img src="assets/luxury-card-earkart-showcase.jpg" alt="Earkart — Handcrafted Jewellery. Elegant designs for you" class="showroom-card-image" width="800" height="1050" loading="eager" decoding="async" />
             <div class="showroom-card-glare" aria-hidden="true"></div>
-            <!-- Glass Pod CTA Overlay matching mockup layout -->
-            <div class="showroom-pod-hotspot" aria-hidden="true">
-              <span class="showroom-hotspot-btn">
-                Shop Now
-                <svg viewBox="0 0 24 24" class="showroom-hotspot-arrow" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </span>
-            </div>
+            <div class="showroom-card-rim" aria-hidden="true"></div>
           </div>
+          <span class="sr-only">03 | Handcrafted Jewellery by Earkart. Elegant designs for you. Shop Now.</span>
         </a>
 
       </div>
@@ -494,8 +470,10 @@
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width;
           const y = (e.clientY - rect.top) / rect.height;
-          const tiltX = (0.5 - y) * 9;
-          const tiltY = (x - 0.5) * 9;
+          const tiltX = (0.5 - y) * 8;
+          const tiltY = (x - 0.5) * 8;
+          card.style.setProperty('--mouse-x', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--mouse-y', (y * 100).toFixed(1) + '%');
           if (reqId) cancelAnimationFrame(reqId);
           reqId = requestAnimationFrame(function () {
             card.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-8px) scale(1.02)`;

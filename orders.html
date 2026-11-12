@@ -7,25 +7,24 @@
   <title>My Orders &amp; Purchase History | LIMETREE</title>
   <meta name="description"
     content="View your complete LIMETREE order history across Riyaa Trends, Glow Home, and Earkart. Track live delivery shipments, download official GST invoices, and request hassle-free returns." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-128.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* Order History Page Styles */
     .orders-hero {
-      background: radial-gradient(ellipse at 50% 30%, #FFFDF4 0%, #F8F5E8 65%, #EDF3D8 100%);
+      background: transparent !important;
       color: var(--color-primary);
       padding: 3.5rem 0 3rem 0;
       text-align: center;
       position: relative;
       overflow: hidden;
-      border-bottom: 1px solid var(--color-leaf-border);
+      border-bottom: none !important;
     }
     .orders-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(54, 83, 20, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      opacity: 0.8;
+      display: none !important;
     }
     .orders-hero-content {
       position: relative;
@@ -501,12 +500,25 @@
     </div>
   </nav>
 
+  <!-- LIVING BOTANICAL BACKGROUND CANVAS -->
+  <div class="botanical-full-bg" aria-hidden="true">
+    <div class="botanical-sway-layer"></div>
+    <div class="botanical-vignette-layer"></div>
+  </div>
+
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <filter id="botanicalBreezeWave">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" dur="10s" values="0.012 0.018; 0.018 0.024; 0.014 0.02; 0.012 0.018" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
 
   <!-- PAGE HERO -->
   <section class="orders-hero">
     <!-- Subtle Botanical Decorative Parallax Accents -->
-    <img src="assets/homepage-leaf-tl.png" alt="" class="brand-parallax-deco brand-deco-tl" aria-hidden="true" data-parallax data-parallax-speed="-0.16" />
-    <img src="assets/homepage-leaf-tr.png" alt="" class="brand-parallax-deco brand-deco-tr" aria-hidden="true" data-parallax data-parallax-speed="0.18" />
 
     <div class="container">
       <div class="orders-hero-content reveal-slide-up" data-parallax data-parallax-speed="-0.06">

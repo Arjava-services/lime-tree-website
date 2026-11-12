@@ -7,6 +7,10 @@
   <title>Riyaa Trends — Elevated Everyday Apparel &amp; Organic Streetwear | LIMETREE</title>
   <meta name="description"
     content="Explore Riyaa Trends apparel at LIMETREE. Premium 240+ GSM combed organic cotton t-shirts, oversized tees, tailored French terry trackpants, and utility shorts in sizes XS to XXL." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-128.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -113,11 +117,24 @@
   </nav>
 
 
+  <!-- LIVING BOTANICAL BACKGROUND CANVAS -->
+  <div class="botanical-full-bg" aria-hidden="true">
+    <div class="botanical-sway-layer"></div>
+    <div class="botanical-vignette-layer"></div>
+  </div>
+
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+    <filter id="botanicalBreezeWave">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" dur="10s" values="0.012 0.018; 0.018 0.024; 0.014 0.02; 0.012 0.018" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
   <!-- BOUTIQUE CATALOG SECTION -->
   <section class="section-padding" id="boutiqueCatalog">
-    <!-- Subtle Botanical Decorative Parallax Accents -->
-    <img src="assets/homepage-leaf-tl.png" alt="" class="brand-parallax-deco brand-deco-tl" aria-hidden="true" data-parallax data-parallax-speed="-0.18" />
-    <img src="assets/homepage-leaf-tr.png" alt="" class="brand-parallax-deco brand-deco-tr" aria-hidden="true" data-parallax data-parallax-speed="0.16" />
+    <!-- Living Botanical Swaying Leaves Peeking Behind Products -->
 
     <div class="container">
 
