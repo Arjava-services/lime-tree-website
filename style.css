@@ -1978,6 +1978,8 @@ body.home-page {
   box-sizing: border-box;
   padding: 0 1rem;
   overflow: visible;
+  perspective: 1400px;
+  transform-style: preserve-3d;
 }
 
 /* LIMETREE Hero Tagline (Exact Reference Mockup) */
@@ -2009,7 +2011,7 @@ body.home-page {
 }
 
 /* ==========================================================================
-   3D SHOWROOM CARDS — LUXURY BOTANICAL LIVING DISPLAY (EXACT REFERENCE MOCKUP)
+   3D SHOWROOM CARDS — LUXURY BOTANICAL LIVING DISPLAY (EXACT REFERENCE DESIGN)
    Clothing (Riyaa Trends), Candles (Glow Home), Jewellery (Earkart)
    ========================================================================== */
 
@@ -2020,8 +2022,8 @@ body.home-page {
   width: 100%;
   max-width: 100%;
   aspect-ratio: 1 / 1.16;
-  min-height: 420px;
-  max-height: 485px;
+  min-height: 440px;
+  max-height: 510px;
   background: #143522;
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   border-radius: 28px;
@@ -2032,28 +2034,72 @@ body.home-page {
   cursor: pointer;
   outline: none;
   box-shadow: 0 16px 42px rgba(45, 65, 30, 0.14), 0 4px 14px rgba(45, 65, 30, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.4);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease, filter 0.35s ease;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
   isolation: isolate;
   will-change: transform, box-shadow;
+  perspective: 1200px;
+  transform-style: preserve-3d;
 }
 
-/* Smooth static load - No jumping, bouncing, or leaping on page load */
-.nature-hero-section .nature-brand-card,
-.nature-hero-section .showroom-card,
-.nature-hero-section .luxury-brand-card {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none;
+/* ==========================================================================
+   DESKTOP 3D FLOATING LEVITATION ANIMATIONS
+   Organic floating in 3D perspective space with gentle depth oscillation
+   ========================================================================== */
+@media (min-width: 769px) {
+  .nature-hero-section .card-clothing {
+    animation: floatCardLeft 6.8s ease-in-out infinite alternate !important;
+    opacity: 1 !important;
+  }
+  .nature-hero-section .card-candles {
+    animation: floatCardCenter 6.2s ease-in-out infinite alternate !important;
+    animation-delay: -2.2s !important;
+    opacity: 1 !important;
+  }
+  .nature-hero-section .card-jewellery {
+    animation: floatCardRight 7.2s ease-in-out infinite alternate !important;
+    animation-delay: -4.1s !important;
+    opacity: 1 !important;
+  }
+
+  .nature-hero-section .showroom-card:hover {
+    animation-play-state: paused !important;
+  }
 }
-.nature-hero-section .nature-brand-card:nth-child(1),
-.nature-hero-section .nature-brand-card:nth-child(2),
-.nature-hero-section .nature-brand-card:nth-child(3) {
-  animation: none !important;
-  opacity: 1 !important;
-  transform: none;
+
+@keyframes floatCardLeft {
+  0% {
+    transform: perspective(1200px) translateY(0px) rotateX(0deg) rotateY(1.8deg) rotateZ(-0.6deg);
+    box-shadow: 0 16px 42px rgba(45, 65, 30, 0.14), 0 4px 14px rgba(45, 65, 30, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  }
+  100% {
+    transform: perspective(1200px) translateY(-14px) rotateX(1.4deg) rotateY(-1deg) rotateZ(0.4deg);
+    box-shadow: 0 28px 62px rgba(35, 55, 20, 0.22), 0 8px 24px rgba(143, 175, 114, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  }
+}
+
+@keyframes floatCardCenter {
+  0% {
+    transform: perspective(1200px) translateY(0px) rotateX(1.8deg) scale(1);
+    box-shadow: 0 18px 46px rgba(45, 65, 30, 0.16), 0 4px 14px rgba(45, 65, 30, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  }
+  100% {
+    transform: perspective(1200px) translateY(-18px) rotateX(-1.2deg) scale(1.02);
+    box-shadow: 0 32px 72px rgba(35, 55, 20, 0.26), 0 10px 28px rgba(143, 175, 114, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+  }
+}
+
+@keyframes floatCardRight {
+  0% {
+    transform: perspective(1200px) translateY(0px) rotateX(0deg) rotateY(-1.8deg) rotateZ(0.6deg);
+    box-shadow: 0 16px 42px rgba(45, 65, 30, 0.14), 0 4px 14px rgba(45, 65, 30, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  }
+  100% {
+    transform: perspective(1200px) translateY(-14px) rotateX(1.4deg) rotateY(1deg) rotateZ(-0.4deg);
+    box-shadow: 0 28px 62px rgba(35, 55, 20, 0.22), 0 8px 24px rgba(143, 175, 114, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  }
 }
 
 /* Lift on hover with deep subtle shadow & highlight glow */
@@ -2061,14 +2107,58 @@ body.home-page {
 .showroom-card:hover,
 .nature-brand-card:focus-visible,
 .showroom-card:focus-visible {
-  transform: translateY(-8px) scale(1.015);
-  border-color: rgba(143, 175, 114, 0.85);
-  box-shadow: 0 24px 55px rgba(35, 55, 20, 0.22), 0 0 28px rgba(143, 175, 114, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  border-color: rgba(143, 175, 114, 0.95);
+  box-shadow: 0 26px 58px rgba(35, 55, 20, 0.25), 0 0 32px rgba(143, 175, 114, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.75);
 }
 
 .nature-brand-card:active,
 .showroom-card:active {
-  transform: translateY(-3px) scale(1.008);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* ==========================================================================
+   "ULLA PORA MAARI" — 3D CINEMATIC PORTAL ZOOM TRANSITION
+   When a user clicks on any card, camera enters directly into the showroom
+   ========================================================================== */
+.nature-brand-grid.portal-active {
+  pointer-events: none;
+}
+
+.nature-brand-grid.portal-active .showroom-card:not(.card-entering-portal) {
+  opacity: 0.16;
+  filter: blur(8px) brightness(0.65);
+  transform: scale(0.85) translateZ(-100px) !important;
+  transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.showroom-card.card-entering-portal {
+  z-index: 120 !important;
+  animation: none !important;
+  transform: perspective(1000px) scale(1.26) translateZ(190px) translateY(-12px) !important;
+  filter: brightness(1.2) contrast(1.06) saturate(1.1);
+  box-shadow: 0 45px 120px rgba(18, 61, 43, 0.55), 0 0 60px rgba(143, 175, 114, 0.5);
+  border-color: rgba(255, 255, 255, 0.98);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s ease, filter 0.38s ease !important;
+}
+
+.showroom-card.card-entering-portal .showroom-card-image {
+  transform: scale(1.1) !important;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Full-Screen Bloom Overlay on Portal Entry */
+.portal-entry-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(245, 241, 232, 0.35) 45%, rgba(18, 61, 43, 0.45) 100%);
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-entry-overlay.active {
+  opacity: 1;
 }
 
 /* Internal Card Canvas & Media Wrapper */
@@ -2079,6 +2169,7 @@ body.home-page {
   border-radius: 26px;
   overflow: hidden;
   background: #143522;
+  transform-style: preserve-3d;
 }
 
 /* High-Resolution 3D Showroom Image */
@@ -2089,11 +2180,12 @@ body.home-page {
   object-position: center;
   display: block;
   transform: scale(1.005);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .showroom-card:hover .showroom-card-image {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 
 /* Interactive Glare / Specular Sheen on Hover */
@@ -2101,10 +2193,10 @@ body.home-page {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.22) 0%, transparent 65%);
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.26) 0%, transparent 65%);
   opacity: 0;
   transition: opacity 0.35s ease;
-  z-index: 2;
+  z-index: 5;
   mix-blend-mode: overlay;
 }
 
@@ -2117,9 +2209,191 @@ body.home-page {
   position: absolute;
   inset: 0;
   border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   pointer-events: none;
-  z-index: 3;
+  z-index: 6;
+}
+
+/* ==========================================================================
+   LIVING 3D ATMOSPHERIC LAYERS & MICRO-ANIMATIONS
+   Elevated in 3D Perspective space (translateZ: 35px)
+   ========================================================================== */
+.living-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 26px;
+  overflow: hidden;
+  transform: translateZ(35px);
+  transform-style: preserve-3d;
+}
+
+/* Card 1: Fashion (Riyaa Trends) — Sunbeam & Golden Dust Motes */
+.living-sunbeam {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: linear-gradient(135deg, rgba(255, 248, 220, 0.18) 0%, rgba(255, 240, 180, 0.08) 28%, transparent 55%);
+  pointer-events: none;
+  animation: beamBreathe 5.5s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+@keyframes beamBreathe {
+  0% { opacity: 0.35; transform: rotate(-2deg); }
+  100% { opacity: 0.8; transform: rotate(1deg); }
+}
+
+.living-dust-mote {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff6d6;
+  box-shadow: 0 0 8px #ffe599, 0 0 14px rgba(255, 229, 153, 0.7);
+  pointer-events: none;
+  animation: moteFloat 4.8s ease-in-out infinite alternate;
+}
+.living-dust-mote.mote-1 { left: 24%; top: 38%; animation-duration: 4.2s; animation-delay: 0s; }
+.living-dust-mote.mote-2 { left: 42%; top: 28%; animation-duration: 5.1s; animation-delay: -1.3s; }
+.living-dust-mote.mote-3 { left: 68%; top: 46%; animation-duration: 4.6s; animation-delay: -2.5s; }
+.living-dust-mote.mote-4 { left: 35%; top: 62%; animation-duration: 5.8s; animation-delay: -3.8s; }
+
+@keyframes moteFloat {
+  0% { transform: translateY(0) scale(0.85); opacity: 0.25; }
+  50% { opacity: 0.95; }
+  100% { transform: translateY(-16px) scale(1.2); opacity: 0.3; }
+}
+
+/* Card 2: Candles (Glow Home) — Realistic Living Candle Flame, Warm Halo & Smoke */
+.candle-halo-radiance {
+  position: absolute;
+  left: 56.1%;
+  top: 46.8%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 195, 77, 0.38) 0%, rgba(255, 150, 20, 0.16) 42%, transparent 70%);
+  pointer-events: none;
+  animation: haloWarmth 2.6s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+@keyframes haloWarmth {
+  0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.candle-flame-live {
+  position: absolute;
+  left: 56.1%;
+  top: 46.8%;
+  width: 14px;
+  height: 24px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.flame-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 25% 25% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 85%, #ffffff 0%, #ffe680 30%, #ff9900 65%, rgba(255, 80, 0, 0.4) 100%);
+  box-shadow: 0 0 14px rgba(255, 180, 40, 0.95), 0 0 28px rgba(255, 140, 0, 0.7);
+  animation: flameFlicker 0.45s ease-in-out infinite alternate;
+}
+
+.flame-inner {
+  position: absolute;
+  left: 20%;
+  top: 30%;
+  width: 60%;
+  height: 60%;
+  border-radius: 50% 50% 30% 30%;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  animation: flameCore 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  0% { transform: scale(0.95) rotate(-1.5deg); opacity: 0.9; }
+  100% { transform: scale(1.08) rotate(1.8deg); opacity: 1; }
+}
+
+@keyframes flameCore {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.12); }
+}
+
+.candle-smoke-wisp {
+  position: absolute;
+  left: 56.1%;
+  top: 44%;
+  width: 18px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, transparent 70%);
+  filter: blur(4px);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: smokeRise 3.6s ease-out infinite;
+}
+.candle-smoke-wisp.wisp-2 {
+  animation-delay: -1.8s;
+  width: 24px;
+  height: 56px;
+}
+
+@keyframes smokeRise {
+  0% { transform: translate(-50%, -40%) scale(0.5); opacity: 0; }
+  35% { opacity: 0.55; }
+  100% { transform: translate(-65%, -130%) scale(1.4) rotate(12deg); opacity: 0; }
+}
+
+/* Card 3: Jewellery (Earkart) — Diamond Star Glints */
+.jewel-glint {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.jewel-glint::before,
+.jewel-glint::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, #ffffff 30%, rgba(255, 255, 255, 0.7) 60%, transparent 100%);
+  box-shadow: 0 0 10px #ffffff, 0 0 18px rgba(180, 255, 200, 0.8);
+}
+.jewel-glint::before {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+.jewel-glint::after {
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.jewel-glint.glint-1 { left: 52.5%; top: 42.2%; animation: glintTwinkle 2.4s ease-in-out infinite; }
+.jewel-glint.glint-2 { left: 48.8%; top: 35.7%; animation: glintTwinkle 2.8s ease-in-out infinite 0.7s; }
+.jewel-glint.glint-3 { left: 75.2%; top: 48.0%; animation: glintTwinkle 2.5s ease-in-out infinite 1.4s; }
+.jewel-glint.glint-4 { left: 54.0%; top: 53.0%; animation: glintTwinkle 3.1s ease-in-out infinite 1.9s; }
+
+@keyframes glintTwinkle {
+  0%, 100% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+  40% { transform: translate(-50%, -50%) scale(1.2) rotate(45deg); opacity: 1; }
+  60% { transform: translate(-50%, -50%) scale(0.9) rotate(90deg); opacity: 0.85; }
+  80% { transform: translate(-50%, -50%) scale(0) rotate(135deg); opacity: 0; }
 }
 
 /* Legacy Card Elements compatibility */
@@ -2294,7 +2568,8 @@ body.home-page {
     animation: none !important;
     display: none !important;
   }
-  .nature-hero-section .nature-brand-card {
+  .nature-hero-section .nature-brand-card,
+  .nature-hero-section .showroom-card {
     animation: none !important;
   }
   .nature-leaf-tl {
