@@ -118,99 +118,148 @@
     <div class="botanical-vignette-layer"></div>
   </div>
 
-  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
-    <filter id="botanicalBreezeWave">
-      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" result="noise">
-        <animate attributeName="baseFrequency" dur="10s" values="0.012 0.018; 0.018 0.024; 0.014 0.02; 0.012 0.018" repeatCount="indefinite" />
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
 
   <!-- NATURE HERO SECTION -->
   <main class="nature-hero-section" id="mainContent">
     <div class="nature-hero-container">
 
       <!-- Prominently Featured LIMETREE Logo in Upper Centre -->
-      <div class="nature-hero-header reveal-slide-up">
-        <h1 class="sr-only">LIMETREE — Riyaa Trends, Glow Home, Earkart</h1>
-        <a href="index.html" class="nature-hero-logo-link" aria-label="LIMETREE Collective Home">
-          <img src="assets/homepage-limetree-logo-trans.png" alt="LIMETREE" class="nature-hero-logo-art" width="564" height="148" data-parallax data-parallax-speed="-0.08" />
-        </a>
-        <div class="nature-hero-tagline-container" aria-hidden="true">
-          <span class="hero-tagline-line"></span>
-          <span class="nature-hero-subtitle">A World of Luxury, Naturally.</span>
-          <span class="hero-tagline-line"></span>
-        </div>
-      </div>
+      <!-- MASTER FLOATING BOTANICAL 3D SHOWCASE — 3 INDEPENDENT PRODUCT PODS -->
+      <section class="master-botanical-showcase" id="masterShowcase" aria-label="LIMETREE Floating Botanical 3D Showcase">
 
-      <!-- Exactly Three Large, Evenly Spaced Brand Cards In One Row (Desktop Grid / Mobile Swipe Carousel) -->
-      <div class="nature-brand-grid" id="brandCardsCarousel" role="region" aria-roledescription="carousel" aria-label="LIMETREE Houses Carousel" tabindex="0">
-
-        <!-- 1. Clothing (Riyaa Trends) -->
-        <a href="riyaa-trends.html" class="nature-brand-card showroom-card card-clothing" id="cardRiyaaTrends" role="group" aria-roledescription="slide" aria-label="1 of 3: Clothing by Riyaa Trends — Timeless styles for every you">
-          <div class="showroom-card-inner">
-            <img src="assets/luxury-card-riyaa-showcase.jpg" alt="Riyaa Trends — Clothing. Timeless styles for every you" class="showroom-card-image" width="620" height="820" loading="eager" decoding="async" />
-            <!-- Living 3D Atmospheric FX: Sunbeam & Dust Motes -->
-            <div class="living-fx-layer" aria-hidden="true">
-              <div class="living-sunbeam"></div>
-              <div class="living-dust-mote mote-1"></div>
-              <div class="living-dust-mote mote-2"></div>
-              <div class="living-dust-mote mote-3"></div>
-              <div class="living-dust-mote mote-4"></div>
-            </div>
-            <div class="showroom-card-glare" aria-hidden="true"></div>
-            <div class="showroom-card-rim" aria-hidden="true"></div>
+        <!-- Showcase Header: Limetree Logo & Tagline -->
+        <header class="showcase-header">
+          <div class="showcase-brand-line">
+            <span class="showcase-line-wing"></span>
+            <a href="index.html" class="showcase-logo-link" aria-label="LIMETREE Home">
+              <img src="assets/logo-transparent.png" alt="LIMETREE" class="showcase-logo-img" width="180" height="42" />
+            </a>
+            <span class="showcase-line-wing wing-right"></span>
           </div>
-          <span class="sr-only">01 | Clothing by Riyaa Trends. Timeless styles for every you. Shop Now.</span>
-        </a>
+          <p class="showcase-subheading">A World of Luxury, Naturally.</p>
+        </header>
 
-        <!-- 2. Scented Candles (Glow Home) -->
-        <a href="glow-home.html" class="nature-brand-card showroom-card card-candles" id="cardGlowHome" role="group" aria-roledescription="slide" aria-label="2 of 3: Scented Candles by Glow Home — Calm and comfort in every glow">
-          <div class="showroom-card-inner">
-            <img src="assets/luxury-card-glow-showcase.jpg" alt="Glow Home — Scented Candles. Calm and comfort in every glow" class="showroom-card-image" width="620" height="820" loading="eager" decoding="async" />
-            <!-- Living 3D Atmospheric FX: Realistic Candle Flame, Halo & Smoke -->
-            <div class="living-fx-layer" aria-hidden="true">
-              <div class="candle-halo-radiance"></div>
-              <div class="candle-flame-live">
-                <div class="flame-outer"></div>
-                <div class="flame-inner"></div>
+        <!-- 3 INDEPENDENT FLOATING SHOWCASE PODS (ZERO CARDS, ISOLATED 3D PRODUCTS) -->
+        <div class="floating-brand-grid" id="brandCardsCarousel" role="region" aria-roledescription="carousel" aria-label="LIMETREE 3 Houses">
+
+          <!-- POD 1: CLOTHING (Riya Trends — Isolated Boy Character) -->
+          <article class="brand-showcase-pod pod-clothing" id="cardRiyaaTrends" data-href="riyaa-trends.html" role="group" aria-roledescription="slide" aria-label="1 of 3: Clothing by Riya Trends">
+            <!-- Isolated 3D Boy Model (Only the Boy, No Background Container) -->
+            <div class="pod-visual-stage">
+              <a href="riyaa-trends.html" class="pod-visual-link" aria-label="Explore Riya Trends Kids Fashion">
+                <img src="assets/isolated-boy-model.png" alt="Riya Trends — Kids Fashion Boy Character" class="pod-isolated-product boy-model-img" width="246" height="690" fetchpriority="high" />
+              </a>
+
+              <!-- Glowing Neon-Lime Light Rings Orbiting Character -->
+              <div class="floating-light-ring ring-boy-orbit" aria-hidden="true"></div>
+            </div>
+
+            <!-- Crisp Real HTML Typography & Interactive Button Directly Below Product -->
+            <div class="pod-content-area">
+              <div class="pod-kicker-line">
+                <span class="kicker-dash"></span>
+                <span class="pod-kicker">CLOTHING</span>
+                <span class="kicker-dash"></span>
               </div>
-              <div class="candle-smoke-wisp wisp-1"></div>
-              <div class="candle-smoke-wisp wisp-2"></div>
+              <h3 class="pod-brand-title">
+                <a href="riyaa-trends.html" class="pod-title-link">Riya Trends</a>
+              </h3>
+              <p class="pod-tagline">Timeless styles for every you</p>
+              <a href="riyaa-trends.html" class="pod-btn-pill" aria-label="Shop Now — Riya Trends">
+                <span>Shop Now</span>
+                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
-            <div class="showroom-card-glare" aria-hidden="true"></div>
-            <div class="showroom-card-rim" aria-hidden="true"></div>
-          </div>
-          <span class="sr-only">02 | Scented Candles by Glow Home. Calm and comfort in every glow. Shop Now.</span>
-        </a>
+          </article>
 
-        <!-- 3. Jewellery (Earkart) -->
-        <a href="earkart.html" class="nature-brand-card showroom-card card-jewellery" id="cardEarkart" role="group" aria-roledescription="slide" aria-label="3 of 3: Handcrafted Jewellery by Earkart — Elegant designs for you">
-          <div class="showroom-card-inner">
-            <img src="assets/luxury-card-earkart-showcase.jpg" alt="Earkart — Handcrafted Jewellery. Elegant designs for you" class="showroom-card-image" width="620" height="820" loading="eager" decoding="async" />
-            <!-- Living 3D Atmospheric FX: Diamond Sparkle Glints -->
-            <div class="living-fx-layer" aria-hidden="true">
-              <div class="jewel-glint glint-1"></div>
-              <div class="jewel-glint glint-2"></div>
-              <div class="jewel-glint glint-3"></div>
-              <div class="jewel-glint glint-4"></div>
-              <div class="jewel-glint glint-5"></div>
+          <!-- POD 2: HOME FRAGRANCE (Glow Home — Isolated Luxury Scented Candle) -->
+          <article class="brand-showcase-pod pod-candle" id="cardGlowHome" data-href="glow-home.html" role="group" aria-roledescription="slide" aria-label="2 of 3: Home Fragrance by Glow Home">
+            <!-- Isolated Luxury Candle with Real Living Flame & Smoke -->
+            <div class="pod-visual-stage">
+              <a href="glow-home.html" class="pod-visual-link" aria-label="Explore Glow Home Scented Candles">
+                <img src="assets/hd-pod-home-candle.png" alt="Glow Home — Luxury Botanical Scented Candle" class="pod-isolated-product candle-model-img" width="1050" height="1200" fetchpriority="high" />
+              </a>
+
+              <!-- Real Living Candle Flame Flickering Halo -->
+              <div class="candle-flame-halo pod-candle-flame" aria-hidden="true"></div>
+
+              <!-- Real Gently Rising Smoke Wisps -->
+              <div class="candle-smoke-wisp pod-candle-smoke" aria-hidden="true"></div>
+              <div class="candle-smoke-wisp pod-candle-smoke smoke-2" aria-hidden="true"></div>
+
+              <!-- Glowing Neon-Lime Light Rings Orbiting Candle -->
+              <div class="floating-light-ring ring-candle-orbit" aria-hidden="true"></div>
             </div>
-            <div class="showroom-card-glare" aria-hidden="true"></div>
-            <div class="showroom-card-rim" aria-hidden="true"></div>
-          </div>
-          <span class="sr-only">03 | Handcrafted Jewellery by Earkart. Elegant designs for you. Shop Now.</span>
-        </a>
 
-      </div>
+            <!-- Crisp Real HTML Typography & Interactive Button Directly Below Product -->
+            <div class="pod-content-area">
+              <div class="pod-kicker-line">
+                <span class="kicker-dash"></span>
+                <span class="pod-kicker">HOME FRAGRANCE</span>
+                <span class="kicker-dash"></span>
+              </div>
+              <h3 class="pod-brand-title">
+                <a href="glow-home.html" class="pod-title-link">Glow Home</a>
+              </h3>
+              <p class="pod-tagline">Calm and comfort in every glow</p>
+              <a href="glow-home.html" class="pod-btn-pill" aria-label="Shop Now — Glow Home">
+                <span>Shop Now</span>
+                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
 
-      <!-- Mobile Swipe Pagination Dots -->
-      <div class="brand-swipe-dots" id="brandSwipeDots" role="tablist" aria-label="Brand Carousel Pagination">
-        <button class="swipe-dot active" data-index="0" role="tab" aria-selected="true" aria-controls="cardRiyaaTrends" aria-label="Slide 1 of 3: Riyaa Trends"></button>
-        <button class="swipe-dot" data-index="1" role="tab" aria-selected="false" aria-controls="cardGlowHome" aria-label="Slide 2 of 3: Glow Home"></button>
-        <button class="swipe-dot" data-index="2" role="tab" aria-selected="false" aria-controls="cardEarkart" aria-label="Slide 3 of 3: Earkart"></button>
-      </div>
+          <!-- POD 3: JEWELLERY (Earkart — Isolated Mannequin Bust & Shimmering Jewels) -->
+          <article class="brand-showcase-pod pod-jewellery" id="cardEarkart" data-href="earkart.html" role="group" aria-roledescription="slide" aria-label="3 of 3: Jewellery by Earkart">
+            <!-- Isolated Mannequin Bust with Emerald Necklace & Earrings -->
+            <div class="pod-visual-stage">
+              <a href="earkart.html" class="pod-visual-link" aria-label="Explore Earkart Artisanal Jewellery">
+                <img src="assets/hd-pod-jewellery-earkart.png" alt="Earkart — Royal Emerald Necklace & Jewellery on Bust" class="pod-isolated-product jewel-model-img" width="1035" height="1200" fetchpriority="high" />
+              </a>
+
+              <!-- Shimmering Starburst Sparkles on Emeralds -->
+              <div class="floating-sparkle-mote pod-sparkle-1" aria-hidden="true"></div>
+              <div class="floating-sparkle-mote pod-sparkle-2" aria-hidden="true"></div>
+              <div class="floating-sparkle-mote pod-sparkle-3" aria-hidden="true"></div>
+
+              <!-- Glowing Neon-Lime Light Rings Orbiting Jewellery -->
+              <div class="floating-light-ring ring-jewel-orbit" aria-hidden="true"></div>
+            </div>
+
+            <!-- Crisp Real HTML Typography & Interactive Button Directly Below Product -->
+            <div class="pod-content-area">
+              <div class="pod-kicker-line">
+                <span class="kicker-dash"></span>
+                <span class="pod-kicker">JEWELLERY</span>
+                <span class="kicker-dash"></span>
+              </div>
+              <h3 class="pod-brand-title">
+                <a href="earkart.html" class="pod-title-link">Earkart</a>
+              </h3>
+              <p class="pod-tagline">Elegant designs for you</p>
+              <a href="earkart.html" class="pod-btn-pill" aria-label="Shop Now — Earkart">
+                <span>Shop Now</span>
+                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Mobile Swipe Pagination Dots -->
+        <div class="brand-swipe-dots" id="brandSwipeDots" role="tablist" aria-label="Brand Carousel Pagination">
+          <button class="swipe-dot active" data-index="0" role="tab" aria-selected="true" aria-controls="cardRiyaaTrends" aria-label="Slide 1 of 3: Riya Trends"></button>
+          <button class="swipe-dot" data-index="1" role="tab" aria-selected="false" aria-controls="cardGlowHome" aria-label="Slide 2 of 3: Glow Home"></button>
+          <button class="swipe-dot" data-index="2" role="tab" aria-selected="false" aria-controls="cardEarkart" aria-label="Slide 3 of 3: Earkart"></button>
+        </div>
+
+      </section>
       </div>
     </main>
   <!-- FOOTER -->
@@ -362,10 +411,10 @@
     // Brand Carousel Navigation — STRICTLY MANUAL ONLY (Swipe, Dots)
     // NO AUTO-SLIDING, NO TIMERS, NO UNWANTED PAGE SCROLLING
     (function () {
-      const grid = document.querySelector('.nature-brand-grid');
+      const grid = document.getElementById('brandCardsCarousel') || document.querySelector('.floating-brand-grid, .nature-brand-grid');
       const dots = document.querySelectorAll('.swipe-dot');
       if (!grid) return;
-      const cards = Array.from(grid.querySelectorAll('.nature-brand-card'));
+      const cards = Array.from(grid.querySelectorAll('.brand-showcase-pod, .nature-brand-card'));
       if (!cards.length) return;
 
       let currentIndex = 0;
@@ -485,68 +534,40 @@
       updateDots(0);
     })();
 
-    // Cinematic 3D Mouse Parallax Tilt & "Ulla Pora Maari" 3D Portal Zoom Transition
+    // Cinematic 3D "Ulla Pora Maari" Portal Zoom Transition
     (function () {
-      const grid = document.getElementById('brandCardsCarousel');
-      const cards = document.querySelectorAll('.showroom-card');
+      const grid = document.getElementById('brandCardsCarousel') || document.querySelector('.floating-brand-grid');
+      const pods = document.querySelectorAll('.brand-showcase-pod');
       const overlay = document.getElementById('portalEntryOverlay');
 
-      // Click to Enter Inside ("Ulla Pora Maari" Cinematic Zoom)
-      cards.forEach(function (card) {
-        card.addEventListener('click', function (e) {
+      pods.forEach(function (pod) {
+        pod.addEventListener('click', function (e) {
           if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-          const href = card.getAttribute('href');
+          const link = e.target.closest('a');
+          const href = (link && link.getAttribute('href')) || pod.getAttribute('data-href');
           if (!href) return;
           e.preventDefault();
 
           if (grid) grid.classList.add('portal-active');
-          card.classList.add('card-entering-portal');
+          pod.classList.add('pod-entering-portal');
 
           if (overlay) {
             setTimeout(function () {
               overlay.classList.add('active');
-            }, 60);
+            }, 40);
           }
 
           setTimeout(function () {
             window.location.href = href;
-          }, 340);
+          }, 330);
         });
       });
 
-      // Desktop 3D Mouse Parallax Tilt
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-        cards.forEach(function (card) {
-          let reqId = null;
-          card.addEventListener('mousemove', function (e) {
-            if (window.innerWidth <= 768 || card.classList.contains('card-entering-portal')) return;
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
-            const tiltX = (0.5 - y) * 9;
-            const tiltY = (x - 0.5) * 9;
-            card.style.setProperty('--mouse-x', (x * 100).toFixed(1) + '%');
-            card.style.setProperty('--mouse-y', (y * 100).toFixed(1) + '%');
-            if (reqId) cancelAnimationFrame(reqId);
-            reqId = requestAnimationFrame(function () {
-              card.style.transform = `perspective(1200px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-12px) translateZ(24px) scale(1.025)`;
-            });
-          });
-          card.addEventListener('mouseleave', function () {
-            if (reqId) cancelAnimationFrame(reqId);
-            if (!card.classList.contains('card-entering-portal')) {
-              card.style.transform = '';
-            }
-          });
-        });
-      }
-
-      // Handle browser back button (pageshow event) to instantly reset
-      window.addEventListener('pageshow', function (event) {
+      // Browser back button handling (pageshow)
+      window.addEventListener('pageshow', function () {
         if (grid) grid.classList.remove('portal-active');
-        cards.forEach(function (c) {
-          c.classList.remove('card-entering-portal');
-          c.style.transform = '';
+        pods.forEach(function (p) {
+          p.classList.remove('pod-entering-portal');
         });
         if (overlay) overlay.classList.remove('active');
       });
@@ -555,6 +576,11 @@
 
   <!-- Cinematic 3D Portal Transition Overlay ("Ulla Pora Maari" Bloom) -->
   <div class="portal-entry-overlay" id="portalEntryOverlay" aria-hidden="true"></div>
+
+  <!-- Three.js Real-time 3D Product Showcase Engine -->
+  <script src="assets/three.min.js"></script>
+  <script src="assets/GLTFLoader.js"></script>
+  <script src="assets/limetree-3d-showcase.js"></script>
 </body>
 
 </html>
