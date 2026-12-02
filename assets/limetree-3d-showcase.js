@@ -300,6 +300,7 @@
     let mixer = null;
     let modelLoaded = false;
     let trail = null;
+    let flameMesh = null;
 
     // Load custom GLB candle if available
     if (typeof THREE.GLTFLoader !== 'undefined') {
@@ -647,6 +648,20 @@
       }
       s.renderer.render(s.scene, s.camera);
     }
+
+    // 5. Living 3D Boy Figurines (Grounded Pedestal + Chest Breathing + Eye Blink)
+    const blinkAmount = computeNaturalBlink(time);
+    for (let i = 0; i < livingBoys.length; i++) {
+      const lb = livingBoys[i];
+      if (!lb.isPaused && lb.container.offsetParent !== null) {
+        lb.uniforms.uTime.value = time;
+        lb.uniforms.uBlink.value = blinkAmount;
+        lb.renderer.render(lb.scene, lb.camera);
+      }
+    }
+
+    // 6. Ambient Botanical Leaf Breeze Canvas
+    renderBotanicalBreeze(delta, time);
   }
 
   /**
@@ -663,108 +678,379 @@
           if (cardId === 'cardRiyaaTrends') targetScene = scenes.clothing;
           else if (cardId === 'cardGlowHome') targetScene = scenes.candle;
           else if (cardId === 'cardEarkart') targetScene = scenes.jewellery;
-          else if (cardId === 'panoramicStage' || cardId === 'masterShowcase') targetScene = scenes.master;
+          else if (cardId === 'panoramicStage' || cardId === 'masterShowcase') {
+            targetScene = scenes.master;
+            if (showcaseBotanicalState) {
+              showcaseBotanicalState.isPaused = !entry.isIntersecting;
+            }
+          }
 
           if (targetScene) {
             targetScene.isPaused = !entry.isIntersecting;
           }
+
+          if (cardId === 'podRiyaaTrends' || cardId === 'cardRiyaaTrends' || cardId === 'masterShowcase') {
+            livingBoys.forEach(function (lb) {
+              if (entry.target.contains(lb.container) || entry.target === lb.container) {
+                lb.isPaused = !entry.isIntersecting;
+              }
+            });
+          }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
-    document.querySelectorAll('.floating-showcase-pod, .nature-brand-card').forEach(function (card) {
+    document.querySelectorAll('.floating-showcase-pod, .nature-brand-card, .mobile-brand-card').forEach(function (card) {
       observer.observe(card);
     });
 
-    const panoStage = document.getElementById('panoramicStage');
-    if (panoStage) observer.observe(panoStage);
+    const masterSection = document.getElementById('masterShowcase');
+    if (masterSection) observer.observe(masterSection);
   }
 
   /**
-   * INTERACTIVE 3D MOUSE PARALLAX ON STAGE
+   * LIVING 3D BOY FIGURINE ENGINE
+   * Grounded marble pedestal (0% movement) + natural chest breathing + gentle head idle + real UV eyelid blink.
    */
-  function setupMouseParallax() {
-    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+  const livingBoys = [];
+  let showcaseBotanicalState = null;
 
-    // Desktop Panoramic Stage 3D Tilt Parallax
-    const panoStage = document.getElementById('panoramicStage');
-    if (panoStage) {
-      panoStage.addEventListener('mouseenter', function () {
-        panoStage.style.transition = 'none';
-      });
+  function computeNaturalBlink(time) {
+    // Organic blink every ~4.1 seconds, with an occasional natural double-blink
+    const cycle = 4.1;
+    const periodIndex = Math.floor(time / cycle);
+    const localT = time - periodIndex * cycle;
 
-      panoStage.addEventListener('mousemove', function (e) {
-        if (window.innerWidth <= 768) return;
-        const rect = panoStage.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    function pulse(t, start, dur) {
+      if (t < start || t > start + dur) return 0;
+      const p = (t - start) / dur;
+      return Math.sin(p * Math.PI);
+    }
 
-        const tiltX = -y * 3.5;
-        const tiltY = x * 3.5;
-        panoStage.style.transform = `perspective(1200px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-4px)`;
+    let b = pulse(localT, 0.35, 0.17);
+    if (periodIndex % 3 === 2) {
+      b = Math.max(b, pulse(localT, 0.62, 0.15));
+    }
+    return b;
+  }
 
-        if (scenes.master && scenes.master.camera) {
-          scenes.master.camera.position.x = x * 0.45;
-          scenes.master.camera.position.y = y * 0.28;
-          scenes.master.camera.lookAt(0, 0, 0);
-        }
-      });
+  function initLivingBoyFigurines() {
+    const containers = document.querySelectorAll('[data-live-boy="true"]');
+    if (!containers.length) return;
 
-      panoStage.addEventListener('mouseleave', function () {
-        panoStage.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-        panoStage.style.transform = '';
-        panoStage.style.boxShadow = 'none';
-        if (scenes.master && scenes.master.camera) {
-          scenes.master.camera.position.set(0, 0, 4.5);
-          scenes.master.camera.lookAt(0, 0, 0);
-        }
+    const vertexShader = `
+      varying vec2 vUv;
+      uniform float uTime;
+
+      void main() {
+        vUv = uv;
+        vec3 pos = position;
+
+        // 1. Marble pedestal & sneakers (uv.y < 0.15): 100% locked to ground
+        float pedestalLock = smoothstep(0.14, 0.28, uv.y);
+
+        // 2. Smooth human breathing in chest/torso/shoulders (uv.y 0.44 .. 0.80)
+        float breathCycle = sin(uTime * 1.45) * 0.5 + 0.5;
+        float chestBand = smoothstep(0.38, 0.56, uv.y) * (1.0 - smoothstep(0.75, 0.88, uv.y));
+        // Subtle ribcage lateral expansion away from center X (0.44)
+        float distFromSpine = (uv.x - 0.44);
+        pos.x += distFromSpine * chestBand * (0.011 * breathCycle);
+        // Gentle upward lift of chest & shoulders
+        float upperLift = smoothstep(0.42, 0.72, uv.y);
+        pos.y += upperLift * (0.0038 * breathCycle) * pedestalLock;
+
+        // 3. Natural subtle head idle micro-sway & nod (uv.y > 0.78)
+        float headWeight = smoothstep(0.76, 0.90, uv.y);
+        pos.x += headWeight * sin(uTime * 0.85) * 0.0028;
+        pos.y += headWeight * sin(uTime * 1.45 - 0.5) * 0.0022;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+      }
+    `;
+
+    const fragmentShader = `
+      varying vec2 vUv;
+      uniform sampler2D uMap;
+      uniform float uBlink;
+
+      vec4 applyEyeBlink(vec4 col, vec2 uv, vec2 center, vec2 radius) {
+        if (uBlink <= 0.005) return col;
+        vec2 d = (uv - center) / radius;
+        float dist = length(d);
+        float inEye = clamp((1.0 - dist) * 3.2, 0.0, 1.0);
+        if (inEye <= 0.0) return col;
+
+        float lidBottom = 0.95 - 1.70 * uBlink;
+        float aboveLid = clamp((d.y - lidBottom) * 4.2, 0.0, 1.0);
+        float lidMask = inEye * aboveLid;
+        if (lidMask <= 0.0) return col;
+
+        // Sample boy's real upper eyelid skin right above the eye crease
+        float normY = clamp((d.y - lidBottom) / max(0.22, 1.0 - lidBottom), 0.0, 1.0);
+        float sampleV = center.y + radius.y * (0.76 + 0.55 * normY);
+        vec3 skinCol = texture2D(uMap, vec2(uv.x, sampleV)).rgb;
+
+        // Soft natural lash crease at bottom edge of descending eyelid
+        float lashDist = (d.y - lidBottom) / 0.16;
+        float lash = exp(-(lashDist * lashDist)) * inEye * (0.50 * uBlink);
+        skinCol *= (1.0 - lash);
+
+        return vec4(mix(col.rgb, skinCol, lidMask), col.a);
+      }
+
+      void main() {
+        vec4 texel = texture2D(uMap, vUv);
+        if (texel.a < 0.01) discard;
+
+        texel = applyEyeBlink(texel, vUv, vec2(0.3619, 0.8787), vec2(0.0195, 0.0053));
+        texel = applyEyeBlink(texel, vUv, vec2(0.4444, 0.8820), vec2(0.0195, 0.0053));
+
+        gl_FragColor = texel;
+      }
+    `;
+
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      'assets/hd-isolated-boy.png',
+      function (texture) {
+        texture.minFilter = THREE.LinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.generateMipmaps = false;
+
+        containers.forEach(function (container) {
+          const canvas = container.querySelector('.boy-living-canvas');
+          if (!canvas) return;
+
+          const width = container.clientWidth || 224;
+          const height = container.clientHeight || 425;
+
+          let renderer;
+          try {
+            renderer = new THREE.WebGLRenderer({
+              canvas: canvas,
+              alpha: true,
+              antialias: true,
+              premultipliedAlpha: false,
+              powerPreference: 'high-performance'
+            });
+          } catch (e) {
+            return;
+          }
+
+          renderer.setClearColor(0x000000, 0);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0.1, 10);
+          camera.position.z = 1;
+
+          const uniforms = {
+            uMap: { value: texture },
+            uTime: { value: 0 },
+            uBlink: { value: 0 }
+          };
+
+          const material = new THREE.ShaderMaterial({
+            uniforms: uniforms,
+            vertexShader: vertexShader,
+            fragmentShader: fragmentShader,
+            transparent: true
+          });
+
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 28, 56), material);
+          scene.add(mesh);
+
+          if (window.ResizeObserver) {
+            const ro = new ResizeObserver(function () {
+              const w = container.clientWidth;
+              const h = container.clientHeight;
+              if (w > 0 && h > 0) {
+                renderer.setSize(w, h, false);
+              }
+            });
+            ro.observe(container);
+          }
+
+          // Render initial frame & reveal live WebGL layer seamlessly
+          renderer.render(scene, camera);
+          container.classList.add('is-webgl-live');
+
+          livingBoys.push({
+            container: container,
+            renderer: renderer,
+            scene: scene,
+            camera: camera,
+            uniforms: uniforms,
+            isPaused: false
+          });
+        });
+      },
+      undefined,
+      function () {
+        console.log('Limetree 3D: Fallback static boy visual active.');
+      }
+    );
+  }
+
+  /**
+   * AMBIENT BOTANICAL BREEZE CANVAS (Floating Organic Leaves, Zero Circles/Rings)
+   */
+  function initBotanicalBreezeCanvas() {
+    const canvas = document.getElementById('showcaseBotanicalCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const section = document.getElementById('masterShowcase') || canvas.parentElement;
+    let width = (section && section.clientWidth) || 1200;
+    let height = (section && section.clientHeight) || 680;
+
+    function resize() {
+      width = (section && section.clientWidth) || 1200;
+      height = (section && section.clientHeight) || 680;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+
+    const leafColors = [
+      'rgba(108, 138, 48, 0.34)',
+      'rgba(136, 165, 76, 0.30)',
+      'rgba(82, 110, 34, 0.28)',
+      'rgba(156, 184, 96, 0.26)'
+    ];
+
+    const leaves = [];
+    for (let i = 0; i < 14; i++) {
+      leaves.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 7 + Math.random() * 8,
+        vx: 10 + Math.random() * 14,
+        vy: 8 + Math.random() * 10,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.9,
+        swayPhase: Math.random() * Math.PI * 2,
+        color: leafColors[i % leafColors.length]
       });
     }
 
-    document.querySelectorAll('.brand-showcase-pod, .floating-showcase-pod, .nature-brand-card').forEach(function (pod) {
-      const stage = pod.querySelector('.pod-visual-stage') || pod.querySelector('.floating-stage-canvas-box') || pod;
+    if (window.ResizeObserver && section) {
+      new ResizeObserver(resize).observe(section);
+    }
 
-      pod.addEventListener('mouseenter', function () {
-        stage.style.transition = 'none';
+    showcaseBotanicalState = {
+      canvas: canvas,
+      ctx: ctx,
+      leaves: leaves,
+      getWidth: () => width,
+      getHeight: () => height,
+      isPaused: false
+    };
+  }
+
+  function renderBotanicalBreeze(delta, time) {
+    if (!showcaseBotanicalState || showcaseBotanicalState.isPaused) return;
+    const s = showcaseBotanicalState;
+    const ctx = s.ctx;
+    const w = s.getWidth();
+    const h = s.getHeight();
+    const dt = Math.min(delta, 0.05);
+
+    ctx.clearRect(0, 0, w, h);
+
+    s.leaves.forEach(function (leaf) {
+      leaf.x += leaf.vx * dt;
+      leaf.y += (leaf.vy + Math.sin(time * 1.4 + leaf.swayPhase) * 7) * dt;
+      leaf.rot += leaf.rotSpeed * dt;
+
+      if (leaf.x > w + 24) leaf.x = -24;
+      if (leaf.y > h + 24) {
+        leaf.y = -24;
+        leaf.x = Math.random() * w;
+      }
+
+      ctx.save();
+      ctx.translate(leaf.x, leaf.y);
+      ctx.rotate(leaf.rot);
+      ctx.fillStyle = leaf.color;
+      ctx.beginPath();
+      const sz = leaf.size;
+      ctx.moveTo(0, -sz);
+      ctx.quadraticCurveTo(sz * 0.65, -sz * 0.2, 0, sz);
+      ctx.quadraticCurveTo(-sz * 0.65, -sz * 0.2, 0, -sz);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  /**
+   * STEADY SHOWCASE GUARD: Zero mouse-shake/wobble so 3D figurines remain razor-sharp
+   */
+  function setupMouseParallax() {
+    // Intentionally kept rock-steady: mousemove perspective tilting caused image wobble.
+    const panoStage = document.getElementById('panoramicStage');
+    if (panoStage) {
+      panoStage.style.transform = '';
+    }
+    document.querySelectorAll('.floating-showcase-pod, .pod-visual-stage').forEach(function (el) {
+      el.style.transform = '';
+    });
+  }
+
+  /**
+   * "ULLA PORA MAARI" PORTAL ENTRY TRANSITION
+   * Touching/clicking the 3D figurine OR the text/button below smoothly zooms in & opens the store page.
+   */
+  function setupShowcasePortalNavigation() {
+    const grid = document.getElementById('floatingShowcaseGrid');
+    const pods = document.querySelectorAll('.floating-showcase-pod');
+    let navigating = false;
+
+    function triggerPortal(pod, href) {
+      if (!href || navigating) return;
+      navigating = true;
+      if (grid) grid.classList.add('portal-active');
+      if (pod) pod.classList.add('entering-portal');
+      setTimeout(function () {
+        window.location.href = href;
+      }, 240);
+    }
+
+    pods.forEach(function (pod) {
+      const href = pod.getAttribute('data-href');
+      if (!href) return;
+
+      pod.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+        const anchor = e.target.closest('a');
+        if (anchor && anchor.target === '_blank') return;
+        e.preventDefault();
+        triggerPortal(pod, (anchor && anchor.getAttribute('href')) || href);
       });
 
-      pod.addEventListener('mousemove', function (e) {
-        if (window.innerWidth <= 768) return;
-        const rect = pod.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-
-        const tiltX = -y * 5.0;
-        const tiltY = x * 5.0;
-        stage.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translateY(-6px)`;
-
-        let targetScene = null;
-        if (pod.id === 'cardRiyaaTrends') targetScene = scenes.clothing;
-        else if (pod.id === 'cardGlowHome') targetScene = scenes.candle;
-        else if (pod.id === 'cardEarkart') targetScene = scenes.jewellery;
-
-        if (targetScene && targetScene.camera) {
-          const def = targetScene.defaultCamPos || { x: 0, y: 0.15, z: 3.2 };
-          targetScene.camera.position.x = def.x + x * 0.3;
-          targetScene.camera.position.y = def.y + y * 0.2;
-          targetScene.camera.lookAt(0, 0, 0);
+      pod.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerPortal(pod, href);
         }
       });
+    });
 
-      pod.addEventListener('mouseleave', function () {
-        stage.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-        stage.style.transform = '';
-        let targetScene = null;
-        if (pod.id === 'cardRiyaaTrends') targetScene = scenes.clothing;
-        else if (pod.id === 'cardGlowHome') targetScene = scenes.candle;
-        else if (pod.id === 'cardEarkart') targetScene = scenes.jewellery;
-
-        if (targetScene && targetScene.camera) {
-          const def = targetScene.defaultCamPos || { x: 0, y: 0.15, z: 3.2 };
-          targetScene.camera.position.set(def.x, def.y, def.z);
-          targetScene.camera.lookAt(0, 0, 0);
-        }
+    // Also enhance mobile cards with the same clean entry feedback
+    document.querySelectorAll('.mobile-brand-card').forEach(function (card) {
+      const href = card.getAttribute('data-href');
+      if (!href) return;
+      card.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const anchor = e.target.closest('a');
+        if (anchor && anchor.target === '_blank') return;
+        e.preventDefault();
+        triggerPortal(card, (anchor && anchor.getAttribute('href')) || href);
       });
     });
   }
@@ -786,7 +1072,7 @@
   }
 
   /**
-   * INITIALIZE ALL THREE CARDS ON DOM READY
+   * INITIALIZE ALL THREE SHOWCASE PODS ON DOM READY
    */
   function init() {
     const cardClothing = document.getElementById('cardRiyaaTrends');
@@ -799,13 +1085,16 @@
     if (cardCandles) initCandleCard(cardCandles);
     if (cardJewellery) initJewelleryCard(cardJewellery);
 
+    initLivingBoyFigurines();
+    initBotanicalBreezeCanvas();
     setupPerformanceObserver();
     setupMouseParallax();
+    setupShowcasePortalNavigation();
     window.addEventListener('resize', onWindowResize, { passive: true });
 
     // Start Animation Loop
     animate();
-    console.log('Limetree 3D: Realistic animated 3D product showcase initialized successfully.');
+    console.log('Limetree 3D: Clean steady 3D figurine showcase initialized.');
   }
 
   if (document.readyState === 'loading') {

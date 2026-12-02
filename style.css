@@ -458,18 +458,25 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 600px) {
   .floating-helpline-widget {
-    bottom: 1rem;
-    right: 1rem;
+    bottom: 0.7rem;
+    right: 0.7rem;
+    gap: 0.38rem;
   }
   .floating-helpline-text {
     display: none;
   }
   .floating-helpline-btn {
-    padding: 0.65rem;
+    padding: 0;
     border-radius: 50%;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     justify-content: center;
+    font-size: 0.92rem;
+  }
+  .floating-wa-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
   }
 }
 
@@ -577,6 +584,8 @@ body.home-page {
   background-size: cover;
   background-repeat: no-repeat;
   will-change: transform;
+  filter: url('#botanicalBreezeWave');
+  animation: naturalLeafSwayFull 9s ease-in-out infinite alternate;
 }
 
 .botanical-vignette-layer {
@@ -2022,11 +2031,8 @@ body.home-page {
   letter-spacing: 0.02em;
 }
 
-/* ==========================================================================
-   FLOATING 3D BOTANICAL SHOWCASE (ZERO CARDS, ISOLATED PRODUCTS)
-   ========================================================================== */
-
-.floating-brand-grid {
+/* 1. Independent 3-Column Floating 3D Figurine Showcase (Zero Cards, Zero Boxes) */
+.floating-showcase-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.2rem;
@@ -2034,102 +2040,445 @@ body.home-page {
   max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
-  align-items: stretch;
-  perspective: 1200px;
+  align-items: end;
 }
 
-.brand-showcase-pod {
+.floating-showcase-pod {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  position: relative;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  position: relative;
+  padding: 0;
   cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, filter 0.35s ease;
 }
 
-.brand-showcase-pod:hover {
-  transform: translateY(-8px);
+.floating-showcase-pod:focus-visible {
+  outline: 2px solid #5A7314;
+  outline-offset: 8px;
+  border-radius: 12px !important;
 }
 
 .pod-visual-stage {
   position: relative;
   width: 100%;
-  height: 420px;
+  height: 430px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 1.2rem;
-  perspective: 1000px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  margin-bottom: 1.35rem;
 }
 
-.pod-visual-link {
-  display: flex;
+.pod-visual-figure {
+  position: relative;
+  display: inline-flex;
   align-items: flex-end;
   justify-content: center;
-  height: 100%;
-  width: 100%;
-  text-decoration: none;
-}
-
-.pod-isolated-product {
-  display: block;
   max-width: 100%;
   max-height: 100%;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom center;
+}
+
+/* Ambient Botanical Breeze Canvas (Drifting Leaves & Sunbeam Specks — Zero Circles) */
+.showcase-botanical-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-showcase-pod:hover .pod-visual-figure {
+  transform: translateY(-5px) scale(1.015);
+}
+
+.pod-product-visual {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
   object-fit: contain;
   object-position: bottom center;
-  pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 14px 28px rgba(45, 65, 30, 0.12));
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
+  pointer-events: none;
+  filter: drop-shadow(0 16px 26px rgba(45, 65, 25, 0.14));
 }
 
-.boy-model-img {
-  height: 410px;
-  width: auto;
-  animation: boyIdleBreathe 4.5s ease-in-out infinite alternate;
+.pod-clothing .pod-product-visual {
+  height: 425px;
+  max-height: 425px;
 }
 
-@keyframes boyIdleBreathe {
-  0% { transform: translateY(0) scale(1); }
-  100% { transform: translateY(-5px) scale(1.012); }
+.pod-candle .pod-product-visual {
+  width: 345px;
+  max-width: 100%;
+  max-height: 310px;
 }
 
-.candle-model-img {
-  height: 340px;
-  width: auto;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.pod-jewellery .pod-product-visual {
+  width: 345px;
+  max-width: 100%;
+  max-height: 345px;
 }
 
-.jewel-model-img {
-  height: 360px;
-  width: auto;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.pod-visual-figure > .pod-product-visual {
+  position: relative;
+  z-index: 2;
 }
 
-.brand-showcase-pod:hover .pod-isolated-product {
-  transform: scale(1.03);
-}
-
-/* Living Candle Flame Halo & Flicker */
-.pod-candle-flame {
+/* WebGL Living Boy Canvas (Grounded Pedestal + Real Chest Breathing + Eye Blink) */
+.boy-living-canvas {
   position: absolute;
-  top: 36%;
-  left: 45%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  filter: drop-shadow(0 16px 26px rgba(45, 65, 25, 0.14));
+}
+
+[data-live-boy="true"].is-webgl-live .boy-living-canvas {
+  opacity: 1;
+}
+
+[data-live-boy="true"].is-webgl-live > img {
+  opacity: 0 !important;
+}
+
+/* Silhouette-Masked Luxury Studio Light Sweeps (Zero Outside Spillover or Circles) */
+.pod-silhouette-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.pod-silhouette-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 252, 232, 0.22) 45%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 252, 232, 0.22) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: luxuryLightSweep 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.sheen-boy {
+  -webkit-mask-image: url('assets/hd-isolated-boy.png');
+  mask-image: url('assets/hd-isolated-boy.png');
+}
+
+.sheen-boy::after {
+  opacity: 0.45;
+  animation-duration: 7.2s;
+}
+
+.sheen-jewel {
+  -webkit-mask-image: url('assets/hd-isolated-jewellery.png');
+  mask-image: url('assets/hd-isolated-jewellery.png');
+}
+
+.sheen-jewel::after {
+  opacity: 0.72;
+  animation-duration: 4.8s;
+  animation-delay: 1.1s;
+}
+
+@keyframes luxuryLightSweep {
+  0% { left: -130%; }
+  45%, 100% { left: 165%; }
+}
+
+/* Warm Masked Candlelight Wax & Glass Pulse */
+.candle-wax-pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  -webkit-mask-image: url('assets/hd-isolated-candle.png');
+  mask-image: url('assets/hd-isolated-candle.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  background: radial-gradient(circle at 51.55% 24%, rgba(255, 200, 90, 0.45) 0%, rgba(255, 165, 50, 0.18) 24%, transparent 50%);
+  mix-blend-mode: screen;
+  animation: waxWarmPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes waxWarmPulse {
+  0% { opacity: 0.35; }
+  35% { opacity: 0.78; }
+  65% { opacity: 0.50; }
+  100% { opacity: 0.88; }
+}
+
+/* Realistic Multi-Core Teardrop Living Flame Centered Exactly on Real Wick */
+.real-candle-flame {
+  position: absolute;
+  left: 51.55%;
+  top: 21.0%;
+  width: 5.4%;
+  height: 17.5%;
+  transform: translate(-50%, -92%);
+  transform-origin: 50% 90%;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
+  animation: realFlameDance 2.6s ease-in-out infinite;
+}
+
+.real-candle-flame .flame-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 50% / 74% 74% 26% 26%;
+  background: radial-gradient(ellipse at 50% 68%, rgba(255, 230, 130, 0.82) 0%, rgba(255, 155, 38, 0.55) 55%, rgba(255, 95, 10, 0) 100%);
+  filter: blur(2.5px);
+}
+
+.real-candle-flame .flame-inner {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 18%;
+  bottom: 12%;
+  border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 240, 170, 0.58) 55%, rgba(255, 195, 70, 0) 100%);
+  filter: blur(0.8px);
+}
+
+.real-candle-flame .flame-core {
+  position: absolute;
+  left: 36%;
+  right: 36%;
+  top: 38%;
+  bottom: 16%;
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  background: rgba(255, 255, 245, 0.72);
+  box-shadow: 0 0 12px rgba(255, 232, 150, 0.85);
+}
+
+@keyframes realFlameDance {
+  0% {
+    transform: translate(-50%, -92%) scaleX(0.95) scaleY(0.96) rotate(-1.6deg);
+    opacity: 0.78;
+  }
+  20% {
+    transform: translate(-50%, -93%) scaleX(1.06) scaleY(1.09) rotate(2.2deg);
+    opacity: 0.98;
+  }
+  42% {
+    transform: translate(-50%, -92%) scaleX(0.92) scaleY(0.93) rotate(-2.4deg);
+    opacity: 0.74;
+  }
+  68% {
+    transform: translate(-50%, -94%) scaleX(1.05) scaleY(1.07) rotate(1.4deg);
+    opacity: 0.96;
+  }
+  85% {
+    transform: translate(-50%, -92%) scaleX(0.98) scaleY(1.01) rotate(-1.0deg);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate(-50%, -92%) scaleX(0.95) scaleY(0.96) rotate(-1.6deg);
+    opacity: 0.78;
+  }
+}
+
+/* Organic Curling SVG Candle Smoke Filaments Rising from Real Wick Flame Tip */
+.real-smoke-curls {
+  position: absolute;
+  left: 51.55%;
+  top: 4.5%;
+  width: 66px;
+  height: 112px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.smoke-strand {
+  fill: none;
+  stroke: rgba(215, 222, 208, 0.58);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: blur(2.2px);
+  stroke-dasharray: 52 98;
+  animation: smokeCurlFlow 4.2s linear infinite;
+}
+
+.smoke-strand.s2 {
+  stroke: rgba(225, 232, 218, 0.45);
+  stroke-width: 3.4;
+  filter: blur(3px);
+  animation-duration: 5.1s;
+  animation-delay: -1.7s;
+}
+
+.smoke-strand.s3 {
+  stroke: rgba(208, 218, 202, 0.4);
+  stroke-width: 2;
+  filter: blur(1.8px);
+  animation-duration: 3.8s;
+  animation-delay: -2.9s;
+}
+
+@keyframes smokeCurlFlow {
+  0% {
+    stroke-dashoffset: 52;
+    opacity: 0;
+    transform: translateY(4px) scaleX(0.9);
+  }
+  18% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 0.42;
+    transform: translateY(-8px) scaleX(1.12);
+  }
+  100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+    transform: translateY(-16px) scaleX(1.25);
+  }
+}
+
+/* Crisp 4-Point Diamond/Emerald Star Sparkles (Zero Round Circles) */
+.real-gem-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  animation: gemStarTwinkle 3.8s ease-in-out infinite;
+}
+
+.real-gem-star::before,
+.real-gem-star::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.96) 50%, transparent 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 6px rgba(255, 245, 195, 0.9);
+}
+
+.real-gem-star::before {
+  width: 100%;
+  height: 2px;
+}
+
+.real-gem-star::after {
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.96) 50%, transparent 100%);
+}
+
+.real-gem-star.star-1 { left: 47.9%; top: 34.2%; width: 22px; height: 22px; animation-delay: 0s; }
+.real-gem-star.star-2 { left: 47.8%; top: 48.1%; width: 18px; height: 18px; animation-delay: 0.9s; }
+.real-gem-star.star-3 { left: 81.8%; top: 56.6%; width: 17px; height: 17px; animation-delay: 1.8s; }
+.real-gem-star.star-4 { left: 57.8%; top: 31.5%; width: 16px; height: 16px; animation-delay: 2.5s; }
+.real-gem-star.star-5 { left: 37.8%; top: 31.6%; width: 15px; height: 15px; animation-delay: 3.1s; }
+
+@keyframes gemStarTwinkle {
+  0%, 55%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(18deg);
+  }
+  86% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(36deg);
+  }
+}
+
+.pod-content-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+/* "Ulla Pora Maari" Portal Zoom Transition */
+.floating-showcase-grid.portal-active .floating-showcase-pod:not(.entering-portal) {
+  opacity: 0.3;
+  filter: blur(2px);
+  transform: scale(0.96);
+}
+
+.floating-showcase-pod.entering-portal {
+  transform: scale(1.08) translateY(-10px) !important;
+  opacity: 1 !important;
+  z-index: 20;
+}
+
+.floating-showcase-pod.entering-portal .pod-product-visual {
+  filter: drop-shadow(0 22px 38px rgba(70, 89, 26, 0.28));
+}
+
+.mobile-brand-card.entering-portal {
+  transform: scale(1.06) !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Legacy panoramic classes kept harmless for compatibility */
+.showcase-panoramic-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* Living Candle Flame Halo & Flicker on Panoramic Stage */
+.master-candle-flame {
+  position: absolute;
+  top: 27.8%;
+  left: 46.4%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 238, 130, 0.95) 0%, rgba(255, 160, 40, 0.6) 40%, rgba(255, 90, 0, 0.2) 65%, transparent 80%);
+  background: radial-gradient(circle, rgba(255, 238, 130, 0.92) 0%, rgba(255, 160, 40, 0.55) 40%, rgba(255, 90, 0, 0.18) 65%, transparent 80%);
   pointer-events: none;
   z-index: 5;
   mix-blend-mode: screen;
@@ -2160,10 +2509,10 @@ body.home-page {
 }
 
 /* Gently Rising Candle Smoke Wisps */
-.pod-candle-smoke {
+.candle-smoke-wisp {
   position: absolute;
-  top: 32%;
-  left: 45%;
+  top: 23.5%;
+  left: 46.4%;
   width: 12px;
   height: 75px;
   transform: translateX(-50%);
@@ -2176,12 +2525,19 @@ body.home-page {
   animation: risingSmoke 4.2s ease-out infinite;
 }
 
-.pod-candle-smoke.smoke-2 {
+.candle-smoke-wisp.wisp-2 {
   animation-delay: 2.1s;
-  top: 30%;
-  width: 15px;
+  top: 22.5%;
+  width: 16px;
   height: 90px;
   filter: blur(5px);
+  transform: translateX(-50%);
+  background: linear-gradient(to top, rgba(255, 245, 220, 0.55) 0%, rgba(255, 255, 255, 0.28) 40%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: screen;
+  animation: risingSmoke 4.2s ease-out infinite;
 }
 
 @keyframes risingSmoke {
@@ -2213,28 +2569,28 @@ body.home-page {
   animation: sparkleGlint 3.6s ease-in-out infinite;
 }
 
-.pod-sparkle-1 {
-  top: 40%;
-  left: 48%;
-  width: 10px;
-  height: 10px;
+.master-jewel-sparkle-1 {
+  top: 35.0%;
+  left: 81.0%;
+  width: 9px;
+  height: 9px;
   animation-delay: 0s;
 }
 
-.pod-sparkle-2 {
-  top: 52%;
-  left: 38%;
-  width: 9px;
-  height: 9px;
-  animation-delay: 1.2s;
+.master-jewel-sparkle-2 {
+  top: 48.0%;
+  left: 81.5%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 1.4s;
 }
 
-.pod-sparkle-3 {
-  top: 56%;
-  left: 58%;
-  width: 9px;
-  height: 9px;
-  animation-delay: 2.2s;
+.master-jewel-sparkle-3 {
+  top: 56.0%;
+  left: 86.8%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2.3s;
 }
 
 @keyframes sparkleGlint {
@@ -2264,53 +2620,79 @@ body.home-page {
   mix-blend-mode: screen;
 }
 
-.ring-boy-orbit {
-  width: 75%;
-  height: 55%;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  animation: ringBoyOrbit1 6s ease-in-out infinite alternate;
+.master-ring-boy-1 {
+  width: 25%;
+  height: 38%;
+  top: 40%;
+  left: 15.7%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  animation: ringBoyOrbit1 5.5s ease-in-out infinite alternate;
 }
 
-.ring-candle-orbit {
-  width: 82%;
-  height: 60%;
-  top: 60%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(10deg);
-  animation: ringCandleOrbit1 6.5s ease-in-out infinite alternate;
+.master-ring-boy-2 {
+  width: 27%;
+  height: 42%;
+  top: 66%;
+  left: 15.7%;
+  transform: translate(-50%, -50%) rotate(12deg);
+  animation: ringBoyOrbit2 6.5s ease-in-out infinite alternate;
 }
 
-.ring-jewel-orbit {
-  width: 82%;
-  height: 60%;
-  top: 56%;
-  left: 50%;
+.master-ring-candle {
+  width: 25%;
+  height: 38%;
+  top: 50%;
+  left: 48.6%;
   transform: translate(-50%, -50%) rotate(-10deg);
+  animation: ringCandleOrbit1 6s ease-in-out infinite alternate;
+}
+
+.master-ring-jewel {
+  width: 25%;
+  height: 40%;
+  top: 46%;
+  left: 81.2%;
+  transform: translate(-50%, -50%) rotate(15deg);
   animation: ringJewelOrbit1 5.8s ease-in-out infinite alternate;
 }
 
 @keyframes ringBoyOrbit1 {
-  0% { transform: translate(-50%, -50%) rotate(-12deg) scale(0.96); opacity: 0.75; }
-  50% { transform: translate(-50%, -52%) rotate(-8deg) scale(1.04); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
-  100% { transform: translate(-50%, -50%) rotate(-12deg) scale(0.96); opacity: 0.75; }
+  0% { transform: translate(-50%, -50%) rotate(-14deg) scale(0.96); opacity: 0.75; }
+  50% { transform: translate(-50%, -52%) rotate(-10deg) scale(1.04); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
+  100% { transform: translate(-50%, -50%) rotate(-14deg) scale(0.96); opacity: 0.75; }
+}
+
+@keyframes ringBoyOrbit2 {
+  0% { transform: translate(-50%, -50%) rotate(12deg) scale(0.97); opacity: 0.7; }
+  50% { transform: translate(-50%, -48%) rotate(16deg) scale(1.03); opacity: 0.95; box-shadow: 0 0 22px rgba(235, 255, 140, 0.95), 0 0 42px rgba(143, 175, 114, 0.75); }
+  100% { transform: translate(-50%, -50%) rotate(12deg) scale(0.97); opacity: 0.7; }
 }
 
 @keyframes ringCandleOrbit1 {
-  0% { transform: translate(-50%, -50%) rotate(10deg) scale(0.96); opacity: 0.75; }
-  50% { transform: translate(-50%, -52%) rotate(14deg) scale(1.03); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
-  100% { transform: translate(-50%, -50%) rotate(10deg) scale(0.96); opacity: 0.75; }
-}
-
-@keyframes ringJewelOrbit1 {
   0% { transform: translate(-50%, -50%) rotate(-10deg) scale(0.96); opacity: 0.75; }
-  50% { transform: translate(-50%, -52%) rotate(-6deg) scale(1.04); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
+  50% { transform: translate(-50%, -52%) rotate(-6deg) scale(1.03); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
   100% { transform: translate(-50%, -50%) rotate(-10deg) scale(0.96); opacity: 0.75; }
 }
 
-/* Typography & Interactive Buttons Directly Below Each Product */
-.pod-content-area {
+@keyframes ringJewelOrbit1 {
+  0% { transform: translate(-50%, -50%) rotate(15deg) scale(0.96); opacity: 0.75; }
+  50% { transform: translate(-50%, -52%) rotate(19deg) scale(1.04); opacity: 1; box-shadow: 0 0 24px rgba(235, 255, 130, 0.98), 0 0 46px rgba(143, 175, 114, 0.8); }
+  100% { transform: translate(-50%, -50%) rotate(15deg) scale(0.96); opacity: 0.75; }
+}
+
+/* 2. Typography & Interactive Buttons Row Directly Below Visual Stage */
+.showcase-content-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 1.6rem auto 0 auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.showcase-column {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2409,44 +2791,6 @@ body.home-page {
   transform: translateX(4px);
 }
 
-/* ULLA PORA MAARI 3D Portal Zoom & Transition */
-.floating-brand-grid.portal-active {
-  pointer-events: none;
-}
-
-.floating-brand-grid.portal-active .brand-showcase-pod:not(.pod-entering-portal) {
-  opacity: 0.15;
-  filter: blur(8px) brightness(0.7);
-  transform: scale(0.85) translateZ(-80px) !important;
-  transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.brand-showcase-pod.pod-entering-portal {
-  z-index: 100 !important;
-  transform: perspective(1000px) scale(1.22) translateZ(160px) translateY(-14px) !important;
-  filter: brightness(1.15) contrast(1.05) saturate(1.08);
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.38s ease !important;
-}
-
-.brand-showcase-pod.pod-entering-portal .pod-isolated-product {
-  transform: scale(1.08) !important;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.portal-entry-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 99999;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.6) 0%, rgba(250, 248, 245, 0.4) 45%, rgba(54, 83, 20, 0.4) 100%);
-  opacity: 0;
-  transition: opacity 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.portal-entry-overlay.active {
-  opacity: 1;
-}
-
 /* 3. Mobile Showcase Carousel */
 .mobile-showcase-carousel {
   display: none;
@@ -2467,6 +2811,12 @@ body.home-page {
 
 .mobile-card-visual {
   width: 100%;
+  height: 350px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 1rem;
   border-radius: 0 !important;
   overflow: visible !important;
   box-shadow: none !important;
@@ -2475,16 +2825,32 @@ body.home-page {
 }
 
 .mobile-card-link {
-  display: block;
-  width: 100%;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
   text-decoration: none;
 }
 
 .mobile-card-img {
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 345px;
   display: block;
-  object-fit: cover;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 22px rgba(45, 65, 25, 0.14));
+}
+
+.mobile-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 /* Hide legacy card modules */
@@ -2579,8 +2945,24 @@ body.home-page {
   .master-botanical-showcase {
     max-width: 980px;
   }
+  .floating-showcase-grid,
   .showcase-content-row {
     gap: 1.4rem;
+  }
+  .pod-visual-stage {
+    height: 365px;
+  }
+  .pod-clothing .pod-product-visual {
+    height: 360px;
+    max-height: 360px;
+  }
+  .pod-candle .pod-product-visual {
+    width: 280px;
+    max-height: 260px;
+  }
+  .pod-jewellery .pod-product-visual {
+    width: 280px;
+    max-height: 285px;
   }
   .pod-brand-title {
     font-size: 1.6rem;
@@ -2598,51 +2980,57 @@ body.home-page {
   }
 
   .nature-hero-section {
-    padding: 0.5rem 0.5rem 1.2rem 0.5rem;
+    padding: 0.15rem 0 0.85rem 0;
     min-height: auto;
     max-width: 100vw;
     overflow: hidden;
     justify-content: center;
-    background: #FAF8F5 !important;
+    background: transparent !important;
+  }
+
+  .master-botanical-showcase {
+    padding: 0 0 0.4rem 0;
   }
 
   .nature-leaf-corner {
     display: none !important;
   }
 
-  /* Mobile display for floating showcase */
+  /* Hide desktop showcase grid & typography row on mobile */
+  .floating-showcase-grid,
   .showcase-panoramic-stage,
-  .showcase-content-row,
-  .mobile-showcase-carousel {
+  .showcase-content-row {
     display: none !important;
   }
 
   .showcase-header {
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.45rem;
   }
 
   .showcase-logo-img {
-    height: 34px;
+    height: 28px;
   }
 
   .showcase-line-wing {
-    width: 45px;
+    width: 42px;
   }
 
   .showcase-subheading {
-    font-size: 0.92rem;
+    font-size: 0.84rem;
+    margin-top: 0.2rem;
   }
 
-  .floating-brand-grid {
+  /* Horizontal swipe carousel fitted cleanly above the fold on mobile */
+  .mobile-showcase-carousel {
     display: flex !important;
     flex-direction: row;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    gap: 1.2rem;
-    padding: 0.5rem calc((100% - min(86vw, 320px)) / 2) 0.8rem calc((100% - min(86vw, 320px)) / 2);
-    scroll-padding: 0 calc((100% - min(86vw, 320px)) / 2);
+    gap: 1rem;
+    padding: 0.2rem calc((100% - min(84vw, 310px)) / 2) 0.35rem calc((100% - min(84vw, 310px)) / 2);
+    scroll-padding: 0 calc((100% - min(84vw, 310px)) / 2);
     width: 100%;
     max-width: 100vw;
     box-sizing: border-box;
@@ -2650,36 +3038,70 @@ body.home-page {
     touch-action: pan-x pan-y;
   }
 
-  .floating-brand-grid::-webkit-scrollbar {
+  .mobile-showcase-carousel::-webkit-scrollbar {
     display: none;
   }
 
-  .brand-showcase-pod {
-    flex: 0 0 min(86vw, 320px);
-    width: min(86vw, 320px);
-    max-width: 320px;
+  .mobile-brand-card {
+    flex: 0 0 min(84vw, 310px);
+    width: min(84vw, 310px);
+    max-width: 310px;
     scroll-snap-align: center;
     scroll-snap-stop: always;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
   }
 
-  .pod-visual-stage {
-    height: 330px;
+  .mobile-card-visual {
+    height: clamp(235px, 35vh, 290px);
+    margin-bottom: 0.55rem;
   }
 
-  .boy-model-img {
-    height: 320px;
+  .mobile-card-img {
+    max-height: clamp(230px, 34vh, 285px);
   }
 
-  .candle-model-img {
-    height: 270px;
+  #cardRiyaaTrends .mobile-card-img {
+    height: clamp(230px, 34vh, 285px);
   }
 
-  .jewel-model-img {
-    height: 280px;
+  #cardGlowHome .mobile-card-img {
+    width: 280px;
+    max-width: 90%;
+    max-height: 225px;
+  }
+
+  #cardEarkart .mobile-card-img {
+    width: 268px;
+    max-width: 86%;
+    max-height: 255px;
+  }
+
+  .mobile-brand-card .pod-kicker-line {
+    margin-bottom: 0.16rem;
+  }
+
+  .mobile-brand-card .pod-brand-title {
+    font-size: 1.55rem;
+    margin-bottom: 0.16rem;
+  }
+
+  .mobile-brand-card .pod-tagline {
+    font-size: 0.83rem;
+    margin-bottom: 0.68rem;
+  }
+
+  .mobile-brand-card .pod-btn-pill {
+    padding: 0.5rem 1.45rem;
+    font-size: 0.82rem;
   }
 
   .brand-swipe-dots {
     display: flex !important;
+    margin: 0.65rem auto 0 auto;
+    padding: 0.2rem 0;
   }
 }
 
