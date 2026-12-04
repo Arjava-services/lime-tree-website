@@ -239,99 +239,111 @@
         </div>
 
         <!-- 2. Mobile Showcase Swipe Carousel (Mobile & Small Tablets) -->
-        <div class="mobile-showcase-carousel" id="brandCardsCarousel" role="region" aria-roledescription="carousel" aria-label="LIMETREE 3 Houses">
-          <!-- Mobile Card 1: Clothing -->
-          <article class="mobile-brand-card" id="cardRiyaaTrends" data-href="riyaa-trends.html" role="group" aria-roledescription="slide" aria-label="1 of 3: Clothing by Riya Trends">
-            <div class="mobile-card-visual">
-              <a href="riyaa-trends.html" class="mobile-card-link" data-live-boy="true" aria-label="Explore Riya Trends Clothing">
-                <img src="assets/hd-isolated-boy.png" alt="Riya Trends — 3D Figurine Boy Model on Pedestal" class="mobile-card-img" width="630" height="1195" loading="eager" />
-                <canvas class="boy-living-canvas" aria-hidden="true"></canvas>
-              </a>
-            </div>
-            <div class="mobile-card-content">
-              <div class="pod-kicker-line">
-                <span class="kicker-dash"></span>
-                <span class="pod-kicker">CLOTHING</span>
-                <span class="kicker-dash"></span>
+        <div class="mobile-carousel-wrap" id="mobileCarouselWrap">
+          <button type="button" class="mobile-carousel-nav prev" id="mobileCarouselPrev" aria-label="Previous House">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="mobile-showcase-carousel" id="brandCardsCarousel" role="region" aria-roledescription="carousel" aria-label="LIMETREE 3 Houses">
+            <!-- Mobile Card 1: Clothing -->
+            <article class="mobile-brand-card" id="cardRiyaaTrends" data-href="riyaa-trends.html" role="group" aria-roledescription="slide" aria-label="1 of 3: Clothing by Riya Trends">
+              <div class="mobile-card-visual">
+                <a href="riyaa-trends.html" class="mobile-card-link" data-live-boy="true" aria-label="Explore Riya Trends Clothing">
+                  <img src="assets/hd-isolated-boy.png" alt="Riya Trends — 3D Figurine Boy Model on Pedestal" class="mobile-card-img" width="630" height="1195" loading="eager" />
+                  <canvas class="boy-living-canvas" aria-hidden="true"></canvas>
+                  <div class="pod-silhouette-sheen sheen-boy" aria-hidden="true"></div>
+                </a>
               </div>
-              <h3 class="pod-brand-title">
-                <a href="riyaa-trends.html" class="pod-title-link">Riya Trends</a>
-              </h3>
-              <p class="pod-tagline">Timeless styles for every you</p>
-              <a href="riyaa-trends.html" class="pod-btn-pill" aria-label="Shop Now — Riya Trends">
-                <span>Shop Now</span>
-                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <!-- Mobile Card 2: Fragrance -->
-          <article class="mobile-brand-card" id="cardGlowHome" data-href="glow-home.html" role="group" aria-roledescription="slide" aria-label="2 of 3: Home Fragrance by Glow Home">
-            <div class="mobile-card-visual">
-              <a href="glow-home.html" class="mobile-card-link" aria-label="Explore Glow Home Scented Candles">
-                <img src="assets/hd-isolated-candle.png" alt="Glow Home — Luxury Botanical Scented Candle" class="mobile-card-img" width="890" height="655" loading="eager" />
-                <div class="candle-wax-pulse" aria-hidden="true"></div>
-                <div class="real-candle-flame" aria-hidden="true">
-                  <span class="flame-outer"></span>
-                  <span class="flame-inner"></span>
-                  <span class="flame-core"></span>
+              <div class="mobile-card-content">
+                <div class="pod-kicker-line">
+                  <span class="kicker-dash"></span>
+                  <span class="pod-kicker">CLOTHING</span>
+                  <span class="kicker-dash"></span>
                 </div>
-                <svg class="real-smoke-curls" viewBox="0 0 80 140" aria-hidden="true">
-                  <path class="smoke-strand s1" d="M40 135 C 32 108, 49 85, 39 58 C 30 34, 46 18, 38 4" />
-                  <path class="smoke-strand s2" d="M41 135 C 49 112, 31 86, 42 60 C 51 37, 34 19, 43 5" />
-                </svg>
-              </a>
-            </div>
-            <div class="mobile-card-content">
-              <div class="pod-kicker-line">
-                <span class="kicker-dash"></span>
-                <span class="pod-kicker">HOME FRAGRANCE</span>
-                <span class="kicker-dash"></span>
+                <h3 class="pod-brand-title">
+                  <a href="riyaa-trends.html" class="pod-title-link">Riya Trends</a>
+                </h3>
+                <p class="pod-tagline">Timeless styles for every you</p>
+                <a href="riyaa-trends.html" class="pod-btn-pill" aria-label="Shop Now — Riya Trends">
+                  <span>Shop Now</span>
+                  <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
               </div>
-              <h3 class="pod-brand-title">
-                <a href="glow-home.html" class="pod-title-link">Glow Home</a>
-              </h3>
-              <p class="pod-tagline">Calm and comfort in every glow</p>
-              <a href="glow-home.html" class="pod-btn-pill" aria-label="Shop Now — Glow Home">
-                <span>Shop Now</span>
-                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </article>
+            </article>
 
-          <!-- Mobile Card 3: Jewellery -->
-          <article class="mobile-brand-card" id="cardEarkart" data-href="earkart.html" role="group" aria-roledescription="slide" aria-label="3 of 3: Jewellery by Earkart">
-            <div class="mobile-card-visual">
-              <a href="earkart.html" class="mobile-card-link" aria-label="Explore Earkart Artisanal Jewellery">
-                <img src="assets/hd-isolated-jewellery.png" alt="Earkart — Artisanal Emerald Jewellery on Bust" class="mobile-card-img" width="839" height="817" loading="eager" />
-                <div class="pod-silhouette-sheen sheen-jewel" aria-hidden="true"></div>
-                <span class="real-gem-star star-1" aria-hidden="true"></span>
-                <span class="real-gem-star star-2" aria-hidden="true"></span>
-                <span class="real-gem-star star-3" aria-hidden="true"></span>
-              </a>
-            </div>
-            <div class="mobile-card-content">
-              <div class="pod-kicker-line">
-                <span class="kicker-dash"></span>
-                <span class="pod-kicker">JEWELLERY</span>
-                <span class="kicker-dash"></span>
+            <!-- Mobile Card 2: Fragrance -->
+            <article class="mobile-brand-card" id="cardGlowHome" data-href="glow-home.html" role="group" aria-roledescription="slide" aria-label="2 of 3: Home Fragrance by Glow Home">
+              <div class="mobile-card-visual">
+                <a href="glow-home.html" class="mobile-card-link" aria-label="Explore Glow Home Scented Candles">
+                  <img src="assets/hd-isolated-candle.png" alt="Glow Home — Luxury Botanical Scented Candle" class="mobile-card-img" width="890" height="655" loading="eager" />
+                  <div class="candle-wax-pulse" aria-hidden="true"></div>
+                  <div class="real-candle-flame" aria-hidden="true">
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="flame-core"></span>
+                  </div>
+                  <svg class="real-smoke-curls" viewBox="0 0 80 140" aria-hidden="true">
+                    <path class="smoke-strand s1" d="M40 135 C 32 108, 49 85, 39 58 C 30 34, 46 18, 38 4" />
+                    <path class="smoke-strand s2" d="M41 135 C 49 112, 31 86, 42 60 C 51 37, 34 19, 43 5" />
+                    <path class="smoke-strand s3" d="M39 135 C 36 105, 45 78, 37 52 C 32 30, 42 15, 36 2" />
+                  </svg>
+                </a>
               </div>
-              <h3 class="pod-brand-title">
-                <a href="earkart.html" class="pod-title-link">Earkart</a>
-              </h3>
-              <p class="pod-tagline">Elegant designs for you</p>
-              <a href="earkart.html" class="pod-btn-pill" aria-label="Shop Now — Earkart">
-                <span>Shop Now</span>
-                <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </article>
+              <div class="mobile-card-content">
+                <div class="pod-kicker-line">
+                  <span class="kicker-dash"></span>
+                  <span class="pod-kicker">HOME FRAGRANCE</span>
+                  <span class="kicker-dash"></span>
+                </div>
+                <h3 class="pod-brand-title">
+                  <a href="glow-home.html" class="pod-title-link">Glow Home</a>
+                </h3>
+                <p class="pod-tagline">Calm and comfort in every glow</p>
+                <a href="glow-home.html" class="pod-btn-pill" aria-label="Shop Now — Glow Home">
+                  <span>Shop Now</span>
+                  <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- Mobile Card 3: Jewellery -->
+            <article class="mobile-brand-card" id="cardEarkart" data-href="earkart.html" role="group" aria-roledescription="slide" aria-label="3 of 3: Jewellery by Earkart">
+              <div class="mobile-card-visual">
+                <a href="earkart.html" class="mobile-card-link" aria-label="Explore Earkart Artisanal Jewellery">
+                  <img src="assets/hd-isolated-jewellery.png" alt="Earkart — Artisanal Emerald Jewellery on Bust" class="mobile-card-img" width="839" height="817" loading="eager" />
+                  <div class="pod-silhouette-sheen sheen-jewel" aria-hidden="true"></div>
+                  <span class="real-gem-star star-1" aria-hidden="true"></span>
+                  <span class="real-gem-star star-2" aria-hidden="true"></span>
+                  <span class="real-gem-star star-3" aria-hidden="true"></span>
+                  <span class="real-gem-star star-4" aria-hidden="true"></span>
+                  <span class="real-gem-star star-5" aria-hidden="true"></span>
+                </a>
+              </div>
+              <div class="mobile-card-content">
+                <div class="pod-kicker-line">
+                  <span class="kicker-dash"></span>
+                  <span class="pod-kicker">JEWELLERY</span>
+                  <span class="kicker-dash"></span>
+                </div>
+                <h3 class="pod-brand-title">
+                  <a href="earkart.html" class="pod-title-link">Earkart</a>
+                </h3>
+                <p class="pod-tagline">Elegant designs for you</p>
+                <a href="earkart.html" class="pod-btn-pill" aria-label="Shop Now — Earkart">
+                  <span>Shop Now</span>
+                  <svg class="pod-btn-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+          <button type="button" class="mobile-carousel-nav next" id="mobileCarouselNext" aria-label="Next House">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
 
         <!-- Mobile Swipe Pagination Dots -->
@@ -499,9 +511,12 @@
       const cards = Array.from(grid.querySelectorAll('.mobile-brand-card'));
       if (!cards.length) return;
 
+      const prevBtn = document.getElementById('mobileCarouselPrev');
+      const nextBtn = document.getElementById('mobileCarouselNext');
       let currentIndex = 0;
       let isDragging = false;
       let startX = 0;
+      let startY = 0;
 
       function updateDots(activeIdx) {
         dots.forEach(function (dot, i) {
@@ -535,6 +550,22 @@
           }
         }
         updateDots(idx);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          scrollToCard(currentIndex - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          scrollToCard(currentIndex + 1);
+        });
       }
 
       // Manual Pagination Dot Buttons
@@ -573,24 +604,32 @@
         }
       }, { passive: true });
 
-      // Drag detection: prevent accidental click when swiping
+      // Drag & scroll detection: prevent accidental click/shake while swiping or scrolling vertically
       grid.addEventListener('touchstart', function (e) {
         isDragging = false;
         if (e.touches.length === 1) {
           startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
         }
       }, { passive: true });
 
       grid.addEventListener('touchmove', function (e) {
-        if (e.touches.length === 1 && Math.abs(e.touches[0].clientX - startX) > 8) {
-          isDragging = true;
+        if (e.touches.length === 1) {
+          if (Math.abs(e.touches[0].clientX - startX) > 6 || Math.abs(e.touches[0].clientY - startY) > 6) {
+            isDragging = true;
+          }
         }
+      }, { passive: true });
+
+      grid.addEventListener('touchcancel', function () {
+        isDragging = false;
       }, { passive: true });
 
       grid.addEventListener('click', function (e) {
         if (isDragging) {
           e.preventDefault();
           e.stopPropagation();
+          isDragging = false;
         }
       }, true);
 

@@ -333,141 +333,22 @@
     }
 
     // Desktop hover parallax on homepage brand arch portals & badges
-    bindHomepageBrandCardHover(card) {
-      if (this.isTouch || prefersReducedMotion) return;
-      if (card._hasParallaxHoverBound) return;
-      card._hasParallaxHoverBound = true;
-
-      const archImg = card.querySelector('.card-arch-img');
-      const badge = card.querySelector('.card-badge-circle');
-      if (!archImg && !badge) return;
-
-      let hoverTicking = false;
-
-      const onMouseMove = (e) => {
-        if (hoverTicking) return;
-        hoverTicking = true;
-
-        window.requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) {
-            hoverTicking = false;
-            return;
-          }
-          const relX = (e.clientX - rect.left) / rect.width - 0.5;
-          const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-          if (archImg) {
-            archImg.style.setProperty('--arch-hover-x', `${(relX * 8).toFixed(1)}px`);
-            archImg.style.setProperty('--arch-hover-y', `${(relY * 8).toFixed(1)}px`);
-          }
-          if (badge) {
-            badge.style.setProperty('--badge-hover-x', `${(relX * 6).toFixed(1)}px`);
-            badge.style.setProperty('--badge-hover-y', `${(relY * 6).toFixed(1)}px`);
-          }
-          hoverTicking = false;
-        });
-      };
-
-      const onMouseLeave = () => {
-        hoverTicking = false;
-        if (archImg) {
-          archImg.style.setProperty('--arch-hover-x', '0px');
-          archImg.style.setProperty('--arch-hover-y', '0px');
-        }
-        if (badge) {
-          badge.style.setProperty('--badge-hover-x', '0px');
-          badge.style.setProperty('--badge-hover-y', '0px');
-        }
-      };
-
-      card.addEventListener('mousemove', onMouseMove, { passive: true });
-      card.addEventListener('mouseleave', onMouseLeave, { passive: true });
+    bindHomepageBrandCardHover() {
+      // Frozen: keep all brand images stationary
     }
 
     // Modal product detail image parallax & tactile cursor tracking
     bindModalParallax() {
-      if (prefersReducedMotion) return;
       const modalImg = document.getElementById('modalMainImg');
-      if (!modalImg) return;
-      const modalWrap = modalImg.closest('.modal-gallery-wrap') || modalImg.parentElement;
-      if (!modalWrap || modalWrap._hasParallaxHoverBound) return;
-      modalWrap._hasParallaxHoverBound = true;
-
-      if (!this.isTouch) {
-        let hoverTicking = false;
-        modalWrap.addEventListener('mousemove', (e) => {
-          if (hoverTicking) return;
-          hoverTicking = true;
-          window.requestAnimationFrame(() => {
-            const rect = modalWrap.getBoundingClientRect();
-            if (rect.width === 0 || rect.height === 0) {
-              hoverTicking = false;
-              return;
-            }
-            const relX = (e.clientX - rect.left) / rect.width - 0.5;
-            const relY = (e.clientY - rect.top) / rect.height - 0.5;
-            modalImg.style.setProperty('--hover-x', `${(relX * 10).toFixed(1)}px`);
-            modalImg.style.setProperty('--hover-y', `${(relY * 10).toFixed(1)}px`);
-            hoverTicking = false;
-          });
-        }, { passive: true });
-
-        modalWrap.addEventListener('mouseleave', () => {
-          hoverTicking = false;
-          modalImg.style.setProperty('--hover-x', '0px');
-          modalImg.style.setProperty('--hover-y', '0px');
-        }, { passive: true });
+      if (modalImg) {
+        modalImg.style.transform = 'none';
+        modalImg.style.setProperty('--hover-x', '0px');
+        modalImg.style.setProperty('--hover-y', '0px');
       }
     }
 
     // Ultra-smooth, hardware-accelerated scroll update loop
     updateParallax() {
-      if (prefersReducedMotion || window.innerWidth < 768) {
-        this.parallaxTicking = false;
-        return;
-      }
-
-      const winHeight = window.innerHeight;
-      const isMobile = window.innerWidth < 768;
-
-      this.visibleElements.forEach(el => {
-        const rect = el.getBoundingClientRect();
-        // Skip elements completely off-screen
-        if (rect.bottom < -60 || rect.top > winHeight + 60) return;
-
-        // Progress: 0 when top is at bottom of viewport, 1 when bottom is at top of viewport
-        const progress = (winHeight - rect.top) / (winHeight + rect.height);
-        const centered = progress - 0.5; // -0.5 (bottom entrance) to +0.5 (top exit)
-
-        // 1. Product cards: remain stable & crisp on scroll
-        if (el.classList.contains("product-card")) {
-          return;
-        }
-
-        // 2. Homepage brand cards
-        if (el.classList.contains('nature-brand-card')) {
-          const archImg = el.querySelector('.card-arch-img');
-          const badge = el.querySelector('.card-badge-circle');
-          if (archImg) {
-            const archOffset = (centered * (isMobile ? -8 : -16)).toFixed(1);
-            archImg.style.setProperty('--arch-scroll-y', `${archOffset}px`);
-          }
-          if (badge) {
-            const badgeOffset = (centered * (isMobile ? 8 : 16)).toFixed(1);
-            badge.style.setProperty('--parallax-y', `${badgeOffset}px`);
-          }
-          return;
-        }
-
-        // 3. Decorative background elements ([data-parallax], leaves, etc.)
-        const speed = parseFloat(el.getAttribute('data-parallax-speed')) || -0.15;
-        // Travel range tailored to speed factor: desktop ~ 60px max, mobile ~ 28px max
-        const baseTravel = isMobile ? 32 : 64;
-        const offsetY = (centered * baseTravel * speed).toFixed(1);
-        el.style.setProperty('--parallax-y', `${offsetY}px`);
-      });
-
       this.parallaxTicking = false;
     }
 
@@ -515,24 +396,7 @@
 
     // ==================== 3D TILT FOR FLOATING HERO CARDS ====================
     initHeroParallax() {
-      if (prefersReducedMotion || window.innerWidth < 992) return;
-
-      const hero = document.querySelector('.hero-section');
-      const floatingCard = document.querySelector('.hero-floating-card');
-      if (!hero || !floatingCard) return;
-
-      hero.addEventListener('mousemove', (e) => {
-        const rect = hero.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        const tiltX = (y / (rect.height / 2)) * -5;
-        const tiltY = (x / (rect.width / 2)) * 5;
-        floatingCard.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-      });
-
-      hero.addEventListener('mouseleave', () => {
-        floatingCard.style.transform = '';
-      });
+      // Frozen: keep hero images stationary
     }
 
     // ==================== BRAND PAGE NAVIGATION TRANSITIONS ====================

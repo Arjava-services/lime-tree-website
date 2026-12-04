@@ -862,11 +862,16 @@
           const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 28, 56), material);
           scene.add(mesh);
 
+          let lastW = width;
+          let lastH = height;
+
           if (window.ResizeObserver) {
             const ro = new ResizeObserver(function () {
               const w = container.clientWidth;
               const h = container.clientHeight;
-              if (w > 0 && h > 0) {
+              if (w > 0 && h > 0 && (Math.abs(w - lastW) > 1 || Math.abs(h - lastH) > 1)) {
+                lastW = w;
+                lastH = h;
                 renderer.setSize(w, h, false);
               }
             });
@@ -904,12 +909,15 @@
     if (!ctx) return;
 
     const section = document.getElementById('masterShowcase') || canvas.parentElement;
-    let width = (section && section.clientWidth) || 1200;
-    let height = (section && section.clientHeight) || 680;
+    let width = 0;
+    let height = 0;
 
     function resize() {
-      width = (section && section.clientWidth) || 1200;
-      height = (section && section.clientHeight) || 680;
+      const newW = (section && section.clientWidth) || 1200;
+      const newH = (section && section.clientHeight) || 680;
+      if (width > 0 && Math.abs(newW - width) <= 2 && Math.abs(newH - height) <= 2) return;
+      width = newW;
+      height = newH;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
@@ -1003,13 +1011,20 @@
   }
 
   /**
-   * "ULLA PORA MAARI" PORTAL ENTRY TRANSITION
-   * Touching/clicking the 3D figurine OR the text/button below smoothly zooms in & opens the store page.
+   * STEADY PORTAL ENTRY NAVIGATION (Zero Jump/Shake on Click & bfcache-safe Back Navigation)
    */
   function setupShowcasePortalNavigation() {
     const grid = document.getElementById('floatingShowcaseGrid');
     const pods = document.querySelectorAll('.floating-showcase-pod');
     let navigating = false;
+
+    window.addEventListener('pageshow', function () {
+      navigating = false;
+      if (grid) grid.classList.remove('portal-active');
+      document.querySelectorAll('.entering-portal').forEach(function (el) {
+        el.classList.remove('entering-portal');
+      });
+    });
 
     function triggerPortal(pod, href) {
       if (!href || navigating) return;
@@ -1018,7 +1033,7 @@
       if (pod) pod.classList.add('entering-portal');
       setTimeout(function () {
         window.location.href = href;
-      }, 240);
+      }, 90);
     }
 
     pods.forEach(function (pod) {

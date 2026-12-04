@@ -751,18 +751,18 @@ class LimetreeStorefront {
             ${this.buildStockPillHtml(stockQty)}
           </div>
 
-          <div style="display: flex; gap: 1rem; align-items: center; margin: 1.5rem 0;">
+          <div class="modal-action-row">
             <div class="qty-control" style="height: 44px;">
               <button class="qty-btn" onclick="window.limetreeStore.adjustModalQty(-1)">−</button>
               <input id="modalQtyInput" class="qty-display" type="text" value="1" readonly />
               <button class="qty-btn" onclick="window.limetreeStore.adjustModalQty(1)">+</button>
             </div>
-            <button id="modalAddToCartBtn" class="btn btn-primary" style="flex: 1; height: 44px;" 
+            <button id="modalAddToCartBtn" class="btn btn-primary modal-add-btn" 
                     ${isOutOfStock ? 'disabled' : ''} 
                     onclick="window.limetreeStore.addCurrentModalToCart()">
               ${isOutOfStock ? 'Currently Out of Stock' : 'Add to Bag'}
             </button>
-            <button class="btn btn-secondary" style="height: 44px;" 
+            <button class="btn btn-secondary modal-buy-btn" 
                     ${isOutOfStock ? 'disabled' : ''}
                     onclick="window.limetreeStore.buyNowCurrentModal()">
               Buy Now
