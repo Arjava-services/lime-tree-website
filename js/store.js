@@ -263,7 +263,7 @@ class LimetreeStorefront {
         drawerOrdersBadge.textContent = orders.length;
         drawerOrdersBadge.style.display = orders.length > 0 ? 'inline-flex' : 'none';
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   // ==================== HOMEPAGE BESTSELLERS RENDERING ====================
@@ -617,7 +617,7 @@ class LimetreeStorefront {
     document.body.style.overflow = 'hidden';
     try {
       window.history.pushState({ quickViewModal: true }, '');
-    } catch (e) {}
+    } catch (e) { }
 
     // Initialize interactive view based on initialMode
     setTimeout(() => {
@@ -780,18 +780,17 @@ class LimetreeStorefront {
 
       <!-- RELATED PRODUCTS ROW -->
       ${related.length > 0 ? `
-        <div style="border-top: 1px solid var(--color-border); padding: 2rem 2.8rem 2.5rem 2.8rem; background: var(--color-bg-base);">
-          <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-primary-dark); margin-bottom: 1.2rem;">
+        <div class="modal-related-section">
+          <h4 class="modal-related-heading">
             You May Also Admire from ${business.name}
           </h4>
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;">
+          <div class="modal-related-grid">
             ${related.map(r => `
-              <div style="display: flex; gap: 0.8rem; align-items: center; background: #FFFFFF; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); cursor: pointer;"
-                   onclick="window.limetreeStore.openProductModal('${r.id}')">
-                <img src="${r.images[0]}" style="width: 54px; height: 54px; object-fit: cover; border-radius: var(--radius-xs);" />
-                <div>
-                  <div style="font-size: 0.84rem; font-weight: 600; line-height: 1.2;">${r.name}</div>
-                  <div style="font-size: 0.84rem; font-weight: 700; color: var(--color-primary); margin-top: 0.2rem;">₹${r.salePrice || r.basePrice}</div>
+              <div class="modal-related-card" onclick="window.limetreeStore.openProductModal('${r.id}')">
+                <img class="modal-related-thumb" src="${r.images[0]}" alt="${r.name}" />
+                <div class="modal-related-info">
+                  <div class="modal-related-name">${r.name}</div>
+                  <div class="modal-related-price">₹${r.salePrice || r.basePrice}</div>
                 </div>
               </div>
             `).join('')}
@@ -805,11 +804,11 @@ class LimetreeStorefront {
     if (prod.businessId === 'riyaa-trends') {
       const sizeMeasurements = {
         'XS': { chest: '36" – 38"', length: '26.5"', shoulder: '16.5"', waist: '28" – 30"' },
-        'S':  { chest: '38" – 40"', length: '27.5"', shoulder: '17.5"', waist: '30" – 32"' },
-        'M':  { chest: '40" – 42"', length: '28.5"', shoulder: '18.5"', waist: '32" – 34"' },
-        'L':  { chest: '42" – 44"', length: '29.5"', shoulder: '19.5"', waist: '34" – 36"' },
+        'S': { chest: '38" – 40"', length: '27.5"', shoulder: '17.5"', waist: '30" – 32"' },
+        'M': { chest: '40" – 42"', length: '28.5"', shoulder: '18.5"', waist: '32" – 34"' },
+        'L': { chest: '42" – 44"', length: '29.5"', shoulder: '19.5"', waist: '34" – 36"' },
         'XL': { chest: '44" – 46"', length: '30.5"', shoulder: '20.5"', waist: '36" – 38"' },
-        'XXL':{ chest: '46" – 48"', length: '31.5"', shoulder: '21.5"', waist: '38" – 40"' }
+        'XXL': { chest: '46" – 48"', length: '31.5"', shoulder: '21.5"', waist: '38" – 40"' }
       };
 
       const selectedSize = this.selectedVariant ? this.selectedVariant.size : 'M';
@@ -833,10 +832,10 @@ class LimetreeStorefront {
           <!-- Modern Size Buttons (XS, S, M, L, XL, XXL) -->
           <div class="apparel-size-buttons-grid" id="apparelSizeButtonsGrid">
             ${(prod.variants || []).map(v => {
-              const isSelected = v.id === this.selectedVariant?.id;
-              const isOut = v.stock <= 0;
-              const fit = sizeMeasurements[v.size] || {};
-              return `
+        const isSelected = v.id === this.selectedVariant?.id;
+        const isOut = v.stock <= 0;
+        const fit = sizeMeasurements[v.size] || {};
+        return `
                 <button type="button"
                         class="apparel-size-btn ${isSelected ? 'active' : ''} ${isOut ? 'disabled' : ''}"
                         data-variant-id="${v.id}"
@@ -849,7 +848,7 @@ class LimetreeStorefront {
                   ${isSelected ? `<span class="size-active-check">✓</span>` : ''}
                 </button>
               `;
-            }).join('')}
+      }).join('')}
           </div>
 
           <!-- Color & Fit Badges -->
@@ -889,10 +888,10 @@ class LimetreeStorefront {
                   </thead>
                   <tbody>
                     ${(prod.variants || []).map(v => {
-                      const fit = sizeMeasurements[v.size] || { chest: '—', length: '—', shoulder: '—', waist: '—' };
-                      const isSelected = v.id === this.selectedVariant?.id;
-                      const isOut = v.stock <= 0;
-                      return `
+        const fit = sizeMeasurements[v.size] || { chest: '—', length: '—', shoulder: '—', waist: '—' };
+        const isSelected = v.id === this.selectedVariant?.id;
+        const isOut = v.stock <= 0;
+        return `
                         <tr class="modal-size-row ${isSelected ? 'selected-row' : ''} ${isOut ? 'out-of-stock-row' : ''}"
                             data-variant-id="${v.id}"
                             data-size="${v.size}"
@@ -917,7 +916,7 @@ class LimetreeStorefront {
                           </td>
                         </tr>
                       `;
-                    }).join('')}
+      }).join('')}
                   </tbody>
                 </table>
               </div>
@@ -1331,7 +1330,7 @@ class LimetreeStorefront {
     document.body.style.overflow = 'hidden';
     try {
       window.history.pushState({ cartDrawer: true }, '');
-    } catch (e) {}
+    } catch (e) { }
   }
 
   closeCartDrawer() {

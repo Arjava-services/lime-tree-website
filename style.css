@@ -3345,39 +3345,6 @@ body.home-page {
     max-width: 100vw;
   }
 
-  .mobile-carousel-nav {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top: 38%;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(70, 89, 26, 0.22);
-    background: rgba(255, 255, 255, 0.88);
-    color: #2D3D18;
-    box-shadow: 0 3px 10px rgba(45, 65, 25, 0.1);
-    cursor: pointer;
-    z-index: 8;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .mobile-carousel-nav.prev {
-    left: 0.45rem;
-  }
-
-  .mobile-carousel-nav.next {
-    right: 0.45rem;
-  }
-
-  .mobile-carousel-nav:active {
-    background: #46591A;
-    color: #FFFFFF;
-  }
-
   /* Horizontal swipe carousel fitted cleanly above the fold on mobile (zero snap-fight bounce) */
   .mobile-showcase-carousel {
     display: flex !important;
@@ -9046,6 +9013,7 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed:hover .product-i
 }
 
 @media (max-width: 768px) {
+
   .product-card:hover,
   body.scroll-animate-ready .product-card:hover,
   body.scroll-animate-ready .product-card.reveal-card:hover,
@@ -9158,6 +9126,7 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed:hover .product-i
   .modal-action-row {
     gap: 0.6rem;
   }
+
   .modal-action-row .modal-add-btn,
   .modal-action-row .modal-buy-btn {
     flex: 1 1 120px;
@@ -9231,7 +9200,7 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed:hover {
 
   .container,
   #boutiqueCatalog,
-  #boutiqueCatalog > .container,
+  #boutiqueCatalog>.container,
   .catalog-controls,
   .product-grid {
     width: 100% !important;
@@ -9297,5 +9266,87 @@ body.scroll-animate-ready .product-card.reveal-card.is-revealed:hover {
   .product-card-action-btn {
     width: 100%;
     white-space: nowrap;
+  }
+}
+
+/* Modal Related Products Section ("You May Also Admire") — Zero Text Clipping */
+.modal-related-section {
+  border-top: 1px solid var(--color-border);
+  padding: 2rem 2.8rem 2.5rem 2.8rem;
+  background: var(--color-bg-base);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-related-heading {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 1.2rem;
+}
+
+.modal-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-related-card {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.modal-related-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  transform: none !important;
+}
+
+.modal-related-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.modal-related-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-main);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-related-price {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .modal-related-section {
+    padding: 1.25rem 1rem 1.5rem 1rem;
+  }
+
+  .modal-related-grid {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
   }
 }
