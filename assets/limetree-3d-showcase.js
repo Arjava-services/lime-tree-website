@@ -84,7 +84,7 @@
     const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
     grad.addColorStop(0, '#ffffff');
     grad.addColorStop(0.35, '#ffea9f');
-    grad.addColorStop(0.8, 'rgba(143, 175, 114, 0.4)');
+    grad.addColorStop(0.8, 'rgba(31, 87, 56, 0.4)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -133,7 +133,7 @@
     keyLight.position.set(2.5, 4, 3);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x8FAF72, 1.1);
+    const rimLight = new THREE.DirectionalLight(0x1E5738, 1.1);
     rimLight.position.set(-3, 2, -2);
     scene.add(rimLight);
 
@@ -196,7 +196,7 @@
           // Add glowing orbital trails around the loaded 3D GLB model
           trail1 = createOrbitalLightTrail(1.1, 0.9, 2.6, 2.2, 0xffde7d);
           scene.add(trail1.mesh);
-          trail2 = createOrbitalLightTrail(0.9, 1.1, 2.2, 1.8, 0x8FAF72);
+          trail2 = createOrbitalLightTrail(0.9, 1.1, 2.2, 1.8, 0x1E5738);
           trail2.mesh.rotation.y = Math.PI * 0.6;
           scene.add(trail2.mesh);
           if (scenes.clothing) {
@@ -403,7 +403,7 @@
     keyLight.position.set(3, 4, 3.5);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x8FAF72, 1.2);
+    const fillLight = new THREE.DirectionalLight(0x1E5738, 1.2);
     fillLight.position.set(-3, 2, 2);
     scene.add(fillLight);
 
@@ -448,7 +448,7 @@
           // Add glowing orbital trails around loaded 3D GLB bust
           trail1 = createOrbitalLightTrail(1.0, 0.85, 2.2, 2.1, 0xffd970);
           scene.add(trail1.mesh);
-          trail2 = createOrbitalLightTrail(0.85, 1.0, 1.8, 1.6, 0x8FAF72);
+          trail2 = createOrbitalLightTrail(0.85, 1.0, 1.8, 1.6, 0x1E5738);
           trail2.mesh.rotation.x = Math.PI * 0.15;
           scene.add(trail2.mesh);
           if (scenes.jewellery) {
@@ -531,7 +531,7 @@
     scene.add(sparkles);
 
     // Subtle floating green botanical motes
-    const botanicalMotes = createSparkleMotes(45, 0x8FAF72);
+    const botanicalMotes = createSparkleMotes(45, 0x1E5738);
     scene.add(botanicalMotes);
 
     // Auto-resize observer on container
@@ -689,7 +689,7 @@
             targetScene.isPaused = !entry.isIntersecting;
           }
 
-          if (cardId === 'podRiyaaTrends' || cardId === 'cardRiyaaTrends' || cardId === 'masterShowcase') {
+          if (cardId === 'podRiyaaTrends' || cardId === 'cardRiyaaTrends') {
             livingBoys.forEach(function (lb) {
               if (entry.target.contains(lb.container) || entry.target === lb.container) {
                 lb.isPaused = !entry.isIntersecting;
@@ -741,37 +741,68 @@
 
     const vertexShader = `
       varying vec2 vUv;
+      varying float vYaw;
       uniform float uTime;
+      uniform float uAspect;
+
+      vec2 rotateMetric(vec2 p, vec2 pivot, float angle, float aspect) {
+        float c = cos(angle);
+        float s = sin(angle);
+        vec2 m = vec2((p.x - pivot.x) * aspect, p.y - pivot.y);
+        vec2 r = vec2(m.x * c - m.y * s, m.x * s + m.y * c);
+        return vec2(pivot.x + r.x / aspect, pivot.y + r.y);
+      }
 
       void main() {
         vUv = uv;
         vec3 pos = position;
 
-        // 1. Marble pedestal & sneakers (uv.y < 0.15): 100% locked to ground
-        float pedestalLock = smoothstep(0.14, 0.28, uv.y);
+        // Slight bottom-anchored headroom margin (uv 0.98 hair -> 0.968) so hair never clips at top canvas edge
+        pos.y = -0.5 + (pos.y + 0.5) * 0.988;
 
-        // 2. Smooth human breathing in chest/torso/shoulders (uv.y 0.44 .. 0.80)
-        float breathCycle = sin(uTime * 1.45) * 0.5 + 0.5;
-        float chestBand = smoothstep(0.38, 0.56, uv.y) * (1.0 - smoothstep(0.75, 0.88, uv.y));
-        // Subtle ribcage lateral expansion away from center X (0.44)
-        float distFromSpine = (uv.x - 0.44);
-        pos.x += distFromSpine * chestBand * (0.011 * breathCycle);
-        // Gentle upward lift of chest & shoulders
-        float upperLift = smoothstep(0.42, 0.72, uv.y);
-        pos.y += upperLift * (0.0038 * breathCycle) * pedestalLock;
+        // Plane coordinates are [-0.5, 0.5], whereas UV is [0, 1]
+        vec2 p = pos.xy;
 
-        // 3. Natural subtle head idle micro-sway & nod (uv.y > 0.78)
-        float headWeight = smoothstep(0.76, 0.90, uv.y);
-        pos.x += headWeight * sin(uTime * 0.85) * 0.0028;
-        pos.y += headWeight * sin(uTime * 1.45 - 0.5) * 0.0022;
+        // 1. Marble pedestal, sneakers, legs & shorts (uv.y <= 0.46): 100% steady, zero shake/wobble
+        float torsoMask = smoothstep(0.46, 0.66, uv.y);
+        float shoulderMask = smoothstep(0.62, 0.80, uv.y);
+        float headMask = smoothstep(0.79, 0.84, uv.y);
 
+        // 2. Calm, slow human ribcage breathing (~4.5s natural breath cycle)
+        float breathRaw = sin(uTime * 1.38) * 0.5 + 0.5;
+        float breathCycle = breathRaw * breathRaw * (3.0 - 2.0 * breathRaw); // smoothstep ease
+        float chestBand = smoothstep(0.48, 0.60, uv.y) * (1.0 - smoothstep(0.76, 0.85, uv.y));
+        float distFromSpine = (uv.x - 0.45);
+        p.x += distFromSpine * chestBand * (0.013 * breathCycle);
+        p.y += torsoMask * (0.0042 * breathCycle);
+
+        // 3. Calm, poised shoulder/upper-body subtle 3D depth turn (~8.4s slow cycle, zero shake)
+        float poisePhase = sin(uTime * 0.75);
+        float torsoYaw = poisePhase * 0.038; // ~2.2 deg calm, deliberate poise
+        vYaw = torsoYaw * torsoMask;
+
+        // Keep central "GOOD VIBES" print crisp; only outer shoulder edges shift subtly in depth
+        float edgeArmFactor = smoothstep(0.10, 0.24, abs(distFromSpine));
+        p.x -= distFromSpine * shoulderMask * (1.0 - cos(torsoYaw));
+        p.y += distFromSpine * sin(torsoYaw) * edgeArmFactor * shoulderMask * 0.008;
+
+        // 4. Aspect-corrected calm head poise & gentle breath-synced nod around neck pivot (uv: 0.402, 0.815)
+        vec2 neckPivot = vec2(-0.098, 0.305);
+        float headTilt = sin(uTime * 0.75 + 0.45) * 0.026 * headMask; // ~1.5 deg calm, natural tilt
+        p = rotateMetric(p, neckPivot, headTilt, uAspect);
+        float headNod = -breathCycle * 0.0022 * headMask; // tiny relaxed chin settle on inhale
+        p.y += headNod;
+
+        pos.xy = p;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
     `;
 
     const fragmentShader = `
       varying vec2 vUv;
+      varying float vYaw;
       uniform sampler2D uMap;
+      uniform float uTime;
       uniform float uBlink;
 
       vec4 applyEyeBlink(vec4 col, vec2 uv, vec2 center, vec2 radius) {
@@ -805,6 +836,10 @@
 
         texel = applyEyeBlink(texel, vUv, vec2(0.3619, 0.8787), vec2(0.0195, 0.0053));
         texel = applyEyeBlink(texel, vUv, vec2(0.4444, 0.8820), vec2(0.0195, 0.0053));
+
+        // Subtle directional studio lighting modulation synced to 3D torso pose turn
+        float studioShade = clamp(1.0 + vYaw * (vUv.x - 0.45) * 0.42, 0.94, 1.06);
+        texel.rgb *= studioShade;
 
         gl_FragColor = texel;
       }
@@ -849,7 +884,8 @@
           const uniforms = {
             uMap: { value: texture },
             uTime: { value: 0 },
-            uBlink: { value: 0 }
+            uBlink: { value: 0 },
+            uAspect: { value: width > 0 && height > 0 ? width / height : 630 / 1195 }
           };
 
           const material = new THREE.ShaderMaterial({
@@ -859,7 +895,7 @@
             transparent: true
           });
 
-          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 28, 56), material);
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 36, 72), material);
           scene.add(mesh);
 
           let lastW = width;
@@ -872,6 +908,7 @@
               if (w > 0 && h > 0 && (Math.abs(w - lastW) > 1 || Math.abs(h - lastH) > 1)) {
                 lastW = w;
                 lastH = h;
+                uniforms.uAspect.value = w / h;
                 renderer.setSize(w, h, false);
               }
             });
@@ -926,10 +963,10 @@
     resize();
 
     const leafColors = [
-      'rgba(108, 138, 48, 0.34)',
-      'rgba(136, 165, 76, 0.30)',
-      'rgba(82, 110, 34, 0.28)',
-      'rgba(156, 184, 96, 0.26)'
+      'rgba(20, 59, 38, 0.34)',
+      'rgba(27, 77, 50, 0.30)',
+      'rgba(15, 48, 30, 0.28)',
+      'rgba(35, 92, 60, 0.26)'
     ];
 
     const leaves = [];
@@ -1101,7 +1138,6 @@
     if (cardJewellery) initJewelleryCard(cardJewellery);
 
     initLivingBoyFigurines();
-    initBotanicalBreezeCanvas();
     setupPerformanceObserver();
     setupMouseParallax();
     setupShowcasePortalNavigation();

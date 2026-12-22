@@ -1798,7 +1798,7 @@ class LimetreeStorefront {
 
           <div style="margin-top: 1rem; padding: 0.8rem 1rem; background: var(--color-bg-base); border-radius: 8px; border: 1px solid var(--color-border); font-size: 0.82rem; color: var(--color-text-muted); text-align: left; line-height: 1.5;">
             📞 <strong>Need assistance with this order?</strong><br/>
-            Call our Customer Helpline: <a href="tel:+918049201800" style="color: var(--color-primary); font-weight: 700; text-decoration: underline;">+91 80 4920 1800</a> (9 AM – 8 PM IST) or <a href="https://wa.me/919876543210?text=Hello%20Limetree,%20my%20order%20is%20${order.orderId}." target="_blank" rel="noopener" style="color: #25D366; font-weight: 700;">WhatsApp Concierge</a>.
+            Call our Customer Helpline: <a href="tel:+918049201800" style="color: var(--color-primary); font-weight: 700; text-decoration: underline;">+91 80 4920 1800</a> (9 AM – 8 PM IST) or <a href="https://wa.me/919876543210?text=Hello%20Limetree,%20my%20order%20is%20${order.orderId}." target="_blank" rel="noopener" style="color: #185735; font-weight: 700;">WhatsApp Concierge</a>.
           </div>
 
           <div style="border-top: 1px solid var(--color-border); margin-top: 1rem; padding-top: 1rem;">
@@ -1847,18 +1847,18 @@ class LimetreeStorefront {
     if (!invoiceModal || !invoiceBody) return;
 
     invoiceBody.innerHTML = `
-      <div id="printableInvoice" style="padding: 2.8rem; background: #FFFFFF; color: #30351F; font-family: var(--font-body); font-size: 0.88rem; line-height: 1.5;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #365314; padding-bottom: 1.3rem; margin-bottom: 1.6rem;">
+      <div id="printableInvoice" style="padding: 2.8rem; background: #FFFFFF; color: #142E20; font-family: var(--font-body); font-size: 0.88rem; line-height: 1.5;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #143B26; padding-bottom: 1.3rem; margin-bottom: 1.6rem;">
           <div>
-            <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: #365314; font-weight: 700; margin-bottom: 0.2rem;">LIMETREE</h1>
-            <div style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #6B8E23;">Multi-Business Lifestyle Collective</div>
-            <div style="font-size: 0.82rem; color: #565E3C; margin-top: 0.4rem; max-width: 330px;">
+            <h1 style="font-family: var(--font-heading); font-size: 2.2rem; color: #143B26; font-weight: 700; margin-bottom: 0.2rem;">LIMETREE</h1>
+            <div style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #1B4D32;">Multi-Business Lifestyle Collective</div>
+            <div style="font-size: 0.82rem; color: #2A4A38; margin-top: 0.4rem; max-width: 330px;">
               ${settings.registeredAddress}<br/>
               <strong>GSTIN:</strong> ${settings.gstin} · <strong>State Code:</strong> ${settings.stateCode}
             </div>
           </div>
           <div style="text-align: right;">
-            <div style="font-size: 1.5rem; font-weight: 700; color: #365314;">TAX INVOICE</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: #143B26;">TAX INVOICE</div>
             <div style="margin-top: 0.4rem;"><strong>Invoice No:</strong> ${order.invoiceNumber}</div>
             <div><strong>Order ID:</strong> ${order.orderId}</div>
             <div><strong>Date:</strong> ${new Date(order.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}</div>
@@ -1866,9 +1866,9 @@ class LimetreeStorefront {
           </div>
         </div>
 
-        <div class="invoice-meta-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.6rem; background: #FFFDF4; border: 1px solid #DDE7B7; padding: 1.3rem; border-radius: 6px;">
+        <div class="invoice-meta-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.6rem; background: #FFFDF4; border: 1px solid #BDD4C5; padding: 1.3rem; border-radius: 6px;">
           <div>
-            <div style="font-weight: 700; text-transform: uppercase; font-size: 0.78rem; color: #365314; margin-bottom: 0.3rem;">Billed To / Consignee:</div>
+            <div style="font-weight: 700; text-transform: uppercase; font-size: 0.78rem; color: #143B26; margin-bottom: 0.3rem;">Billed To / Consignee:</div>
             <div><strong>${order.customer.name}</strong></div>
             <div>${order.customer.address}</div>
             <div>${order.customer.city}, ${order.customer.state} - ${order.customer.postalCode}</div>
@@ -1876,7 +1876,7 @@ class LimetreeStorefront {
             <div>Phone: ${order.customer.phone} | Email: ${order.customer.email}</div>
           </div>
           <div>
-            <div style="font-weight: 700; text-transform: uppercase; font-size: 0.78rem; color: #365314; margin-bottom: 0.3rem;">Logistics &amp; Payment:</div>
+            <div style="font-weight: 700; text-transform: uppercase; font-size: 0.78rem; color: #143B26; margin-bottom: 0.3rem;">Logistics &amp; Payment:</div>
             <div><strong>Carrier:</strong> ${order.carrier}</div>
             <div><strong>Tracking AWB:</strong> ${order.trackingNumber}</div>
             <div><strong>Payment Mode:</strong> ${order.paymentMethod}</div>
@@ -1888,29 +1888,29 @@ class LimetreeStorefront {
         <div class="table-responsive" style="overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; margin-bottom: 1.6rem;">
         <table style="width: 100%; min-width: 540px; border-collapse: collapse;">
           <thead>
-            <tr style="background: #EDF3D8; color: #365314; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em;">
-              <th style="padding: 0.65rem 0.8rem; text-align: left; border: 1px solid #DDE7B7;">Item Description</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #DDE7B7;">HSN/SAC</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #DDE7B7;">Qty</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #DDE7B7;">Unit Rate (₹)</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #DDE7B7;">Taxable Val (₹)</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #DDE7B7;">GST Rate</th>
-              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #DDE7B7;">Total (₹)</th>
+            <tr style="background: #E3EFE7; color: #143B26; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em;">
+              <th style="padding: 0.65rem 0.8rem; text-align: left; border: 1px solid #BDD4C5;">Item Description</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #BDD4C5;">HSN/SAC</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #BDD4C5;">Qty</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #BDD4C5;">Unit Rate (₹)</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #BDD4C5;">Taxable Val (₹)</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: center; border: 1px solid #BDD4C5;">GST Rate</th>
+              <th style="padding: 0.65rem 0.8rem; text-align: right; border: 1px solid #BDD4C5;">Total (₹)</th>
             </tr>
           </thead>
           <tbody>
             ${order.items.map(i => `
-              <tr style="border-bottom: 1px solid #DDE7B7;">
-                <td style="padding: 0.8rem; border: 1px solid #DDE7B7;">
+              <tr style="border-bottom: 1px solid #BDD4C5;">
+                <td style="padding: 0.8rem; border: 1px solid #BDD4C5;">
                   <strong>${i.productName}</strong><br/>
-                  <span style="font-size: 0.74rem; color: #565E3C;">${i.variantLabel} | SKU: ${i.sku}</span>
+                  <span style="font-size: 0.74rem; color: #2A4A38;">${i.variantLabel} | SKU: ${i.sku}</span>
                 </td>
-                <td style="padding: 0.8rem; text-align: center; border: 1px solid #DDE7B7;">${i.hsnCode}</td>
-                <td style="padding: 0.8rem; text-align: center; border: 1px solid #DDE7B7;">${i.quantity}</td>
-                <td style="padding: 0.8rem; text-align: right; border: 1px solid #DDE7B7;">${i.price.toFixed(2)}</td>
-                <td style="padding: 0.8rem; text-align: right; border: 1px solid #DDE7B7;">${(i.price * i.quantity).toFixed(2)}</td>
-                <td style="padding: 0.8rem; text-align: center; border: 1px solid #DDE7B7;">${i.gstRate}%</td>
-                <td style="padding: 0.8rem; text-align: right; border: 1px solid #DDE7B7;">${(i.price * i.quantity).toFixed(2)}</td>
+                <td style="padding: 0.8rem; text-align: center; border: 1px solid #BDD4C5;">${i.hsnCode}</td>
+                <td style="padding: 0.8rem; text-align: center; border: 1px solid #BDD4C5;">${i.quantity}</td>
+                <td style="padding: 0.8rem; text-align: right; border: 1px solid #BDD4C5;">${i.price.toFixed(2)}</td>
+                <td style="padding: 0.8rem; text-align: right; border: 1px solid #BDD4C5;">${(i.price * i.quantity).toFixed(2)}</td>
+                <td style="padding: 0.8rem; text-align: center; border: 1px solid #BDD4C5;">${i.gstRate}%</td>
+                <td style="padding: 0.8rem; text-align: right; border: 1px solid #BDD4C5;">${(i.price * i.quantity).toFixed(2)}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -1921,7 +1921,7 @@ class LimetreeStorefront {
           <div style="width: 330px; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.4rem;">
             <div style="display: flex; justify-content: space-between;"><span>Subtotal:</span> <span>₹${order.subtotal.toFixed(2)}</span></div>
             ${order.discountAmount > 0 ? `
-              <div style="display: flex; justify-content: space-between; color: #365314;"><span>Discount (${order.couponApplied || 'Coupon'}):</span> <span>-₹${order.discountAmount.toFixed(2)}</span></div>
+              <div style="display: flex; justify-content: space-between; color: #143B26;"><span>Discount (${order.couponApplied || 'Coupon'}):</span> <span>-₹${order.discountAmount.toFixed(2)}</span></div>
             ` : ''}
             <div style="display: flex; justify-content: space-between;"><span>Shipping &amp; Handling:</span> <span>${order.shippingCharge === 0 ? 'FREE' : '₹' + order.shippingCharge.toFixed(2)}</span></div>
             ${order.taxBreakdown.cgst > 0 ? `
@@ -1930,23 +1930,23 @@ class LimetreeStorefront {
             ` : `
               <div style="display: flex; justify-content: space-between;"><span>IGST:</span> <span>₹${order.taxBreakdown.igst.toFixed(2)}</span></div>
             `}
-            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; color: #365314; border-top: 2px solid #365314; padding-top: 0.5rem; margin-top: 0.4rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; color: #143B26; border-top: 2px solid #143B26; padding-top: 0.5rem; margin-top: 0.4rem;">
               <span>Total Invoice Amount:</span> <span>₹${order.totalAmount.toFixed(2)}</span>
             </div>
           </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #DDE7B7; padding-top: 1.6rem; margin-top: 1.6rem;">
-          <div style="font-size: 0.75rem; color: #565E3C; max-width: 440px; line-height: 1.5;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #BDD4C5; padding-top: 1.6rem; margin-top: 1.6rem;">
+          <div style="font-size: 0.75rem; color: #2A4A38; max-width: 440px; line-height: 1.5;">
             This is a computer-generated tax invoice issued in accordance with GST Rules. Goods once sold are subject to Limetree 7-day verified return policy.<br/>
             <strong>Customer Helpline:</strong> ${settings.supportPhone || '+91 80 4920 1800'} | <strong>WhatsApp:</strong> ${settings.supportWhatsApp || '+91 98765 43210'} | <strong>Email:</strong> ${settings.supportEmail || 'care@limetree.in'}
           </div>
           <div style="text-align: right;">
-            <div style="font-family: var(--font-heading); font-size: 1.15rem; color: #365314; font-weight: 700;">For LIMETREE RETAIL</div>
-            <div style="height: 45px; display: flex; align-items: center; justify-content: flex-end; font-family: cursive; font-size: 1.2rem; color: #365314;">
+            <div style="font-family: var(--font-heading); font-size: 1.15rem; color: #143B26; font-weight: 700;">For LIMETREE RETAIL</div>
+            <div style="height: 45px; display: flex; align-items: center; justify-content: flex-end; font-family: cursive; font-size: 1.2rem; color: #143B26;">
               Authorized Signatory
             </div>
-            <div style="font-size: 0.74rem; color: #565E3C;">Authorised Signatory</div>
+            <div style="font-size: 0.74rem; color: #2A4A38;">Authorised Signatory</div>
           </div>
         </div>
 

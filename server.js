@@ -3,15 +3,34 @@
  * Node.js Express static server and REST API endpoints.
  */
 
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
 
+const { initDatabase } = require('./db/database');
+const { seedDefaultTemplates } = require('./services/emailTemplates');
+const emailRoutes = require('./routes/emailRoutes');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Initialize SQLite database and seed default email templates
+initDatabase();
+seedDefaultTemplates();
+
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
+
+// Protect backend-only directories and sensitive files from static serving
+app.use((req, res, next) => {
+  const blockedPrefixes = ['/data', '/db', '/services', '/routes', '/.env'];
+  const reqPath = req.path.toLowerCase();
+  if (blockedPrefixes.some((prefix) => reqPath === prefix || reqPath.startsWith(prefix + '/'))) {
+    return res.status(404).json({ success: false, message: 'Not found' });
+  }
+  return next();
+});
 
 // Explicit default entry route: Always serve LIMETREE main homepage first
 app.get(['/', '/index', '/index.html'], (req, res) => {
@@ -21,6 +40,9 @@ app.get(['/', '/index', '/index.html'], (req, res) => {
 
 // Serve static assets from project root
 app.use(express.static(__dirname));
+
+// Email, OTP & Verification API routes
+app.use('/api/email', emailRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
