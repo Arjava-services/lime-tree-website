@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -73,3 +74,9 @@ data/
 
 # dataconnect generated files
 .dataconnect
+=======
+node_modules/
+npm-debug.log*
+.DS_Store
+*.log
+>>>>>>> origin/main

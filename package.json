@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "limetree-ecommerce",
   "version": "1.0.0",
   "description": "LIMETREE - Premium Multi-Business E-Commerce Platform (Riyaa Trends, Glow Home, Earkart)",
@@ -7,10 +8,20 @@
     "start": "node server.js",
     "dev": "node server.js",
     "test": "node --test tests/*.test.js"
+=======
+  "name": "limetree",
+  "version": "1.0.0",
+  "description": "LimeTree - Curated Lifestyle Marketplace (Riyaa Trends, Glow Home, Earkart)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+>>>>>>> origin/main
   },
   "keywords": [
     "limetree",
     "ecommerce",
+<<<<<<< HEAD
     "multi-business",
     "riyaa-trends",
     "glow-home",
@@ -25,5 +36,16 @@
     "express": "^4.21.2",
     "nodemailer": "^10.6.3",
     "sharp": "^0.35.5"
+=======
+    "riyaa-trends",
+    "glow-home",
+    "earkart"
+  ],
+  "author": "LimeTree",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+>>>>>>> origin/main
   }
 }
