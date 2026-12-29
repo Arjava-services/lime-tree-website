@@ -3150,14 +3150,452 @@ body.home-page {
   text-align: center;
 }
 
-/* Hide legacy card modules */
-.luxury-top-editorial,
-.luxury-bottom-overlay-box,
-.luxury-card-quote,
-.luxury-top-num-only,
-.card-pill-body,
-.card-badge-circle {
-  display: none !important;
+/* Restored Editorial Arched-Portal Luxury Brand Cards (d95dea3) */
+.nature-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 0 1rem;
+  overflow: visible;
+}
+
+.nature-brand-card,
+.luxury-brand-card {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1.42;
+  min-height: 475px;
+  max-height: 525px;
+  background: #FAF8F5;
+  border: 1px solid rgba(45, 59, 38, 0.08);
+  border-radius: 26px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 14px 38px rgba(35, 48, 25, 0.08), 0 3px 10px rgba(35, 48, 25, 0.04);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.nature-brand-card:hover,
+.nature-brand-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: rgba(70, 95, 45, 0.25);
+  box-shadow: 0 24px 50px rgba(35, 48, 25, 0.15), 0 6px 18px rgba(35, 48, 25, 0.06);
+}
+
+.luxury-portal-frame,
+.card-arch-portal {
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+  background: #EFECE6;
+  display: block !important;
+}
+
+.card-clothing .luxury-portal-frame,
+.card-clothing .card-arch-portal {
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 66%;
+  border-radius: 105px 26px 0 80px;
+  overflow: hidden;
+  z-index: 1;
+  display: block !important;
+}
+
+.card-candles {
+  background: #46591A;
+}
+
+.card-candles .luxury-portal-frame.full-bleed,
+.card-candles .card-arch-portal {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  z-index: 1;
+  display: block !important;
+}
+
+.card-jewellery .luxury-portal-frame.portal-arch,
+.card-jewellery .card-arch-portal {
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 66%;
+  border-radius: 105px 26px 0 80px;
+  overflow: hidden;
+  z-index: 1;
+  display: block !important;
+}
+
+.luxury-card-img,
+.card-arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+  transform: scale(1.02) translate3d(var(--arch-hover-x, 0px), calc(var(--arch-scroll-y, 0px) + var(--arch-hover-y, 0px)), 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nature-brand-card:hover .luxury-card-img,
+.nature-brand-card:hover .card-arch-img {
+  transform: scale(1.08) translate3d(var(--arch-hover-x, 0px), calc(var(--arch-scroll-y, 0px) + var(--arch-hover-y, 0px)), 0);
+}
+
+.luxury-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(35, 48, 25, 0.65) 0%, rgba(35, 48, 25, 0.2) 38%, transparent 68%);
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+.luxury-gradient-overlay.overlay-candles {
+  background: linear-gradient(to top, rgba(20, 28, 15, 0.94) 0%, rgba(20, 28, 15, 0.58) 45%, rgba(20, 28, 15, 0.18) 75%, transparent 100%);
+}
+
+.luxury-top-editorial {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  z-index: 3;
+  max-width: 48%;
+  pointer-events: none;
+}
+
+.luxury-num-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.luxury-num {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #4B601C;
+}
+
+.luxury-num-v-line {
+  display: block;
+  width: 1px;
+  height: 16px;
+  background: rgba(75, 96, 28, 0.45);
+  margin-top: 4px;
+  margin-left: 5px;
+}
+
+.luxury-top-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #384A15;
+  margin: 0 0 0.2rem 0;
+  letter-spacing: -0.015em;
+}
+
+.luxury-top-sub {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #556B22;
+  line-height: 1.35;
+  margin: 0;
+  max-width: 105px;
+}
+
+.luxury-card-quote {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 3;
+  text-align: right;
+  pointer-events: none;
+}
+
+.quote-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: #FAF8F5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+
+.quote-line {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: rgba(250, 248, 245, 0.8);
+  margin-top: 4px;
+  margin-left: auto;
+}
+
+.luxury-top-num-only {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.luxury-num-light {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(250, 248, 245, 0.75);
+}
+
+.luxury-bottom-overlay-box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(150deg, #5B7222 0%, #46591A 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px 20px 24px 24px;
+  padding: 0.9rem 1.15rem 1.05rem 1.15rem;
+  z-index: 4;
+  box-sizing: border-box;
+  color: #FAF8F5;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.luxury-overlay-kicker {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E8EEB8;
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.luxury-overlay-brand {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FAF8F5;
+  margin: 0 0 0.18rem 0;
+  letter-spacing: -0.015em;
+}
+
+.luxury-overlay-desc {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 0.75rem 0;
+  line-height: 1.35;
+}
+
+.luxury-overlay-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.luxury-overlay-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF8F5;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nature-brand-card:hover .luxury-overlay-btn-pill {
+  background: #FFFFFF;
+  color: #46591A;
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.luxury-btn-arrow {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.3s ease;
+}
+
+.nature-brand-card:hover .luxury-overlay-btn-pill .luxury-btn-arrow {
+  transform: translateX(4px);
+}
+
+.luxury-circle-arrow-btn,
+.card-arrow-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FAF8F5;
+  color: #46591A;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.luxury-arrow-svg-dark,
+.card-arrow-svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.nature-brand-card:hover .luxury-circle-arrow-btn,
+.nature-brand-card:hover .card-arrow-circle {
+  transform: scale(1.08);
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.nature-brand-card:hover .luxury-circle-arrow-btn .luxury-arrow-svg-dark,
+.nature-brand-card:hover .card-arrow-circle .card-arrow-svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+  .nature-brand-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding: 0.4rem calc((100% - min(78vw, 290px)) / 2) 0.8rem calc((100% - min(78vw, 290px)) / 2);
+    scroll-padding: 0 calc((100% - min(78vw, 290px)) / 2);
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    outline: none;
+  }
+  .nature-brand-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .nature-brand-card,
+  .luxury-brand-card {
+    flex: 0 0 min(78vw, 290px);
+    width: min(78vw, 290px);
+    max-width: 290px;
+    min-width: 250px;
+    min-height: 375px;
+    max-height: 410px;
+    aspect-ratio: 1 / 1.42;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-radius: 22px;
+  }
+  .card-clothing .luxury-portal-frame,
+  .card-clothing .card-arch-portal,
+  .card-jewellery .luxury-portal-frame.portal-arch,
+  .card-jewellery .card-arch-portal {
+    border-radius: 80px 22px 0 65px;
+    height: 64%;
+  }
+  .card-candles .luxury-portal-frame.full-bleed,
+  .card-candles .card-arch-portal {
+    border-radius: 22px;
+  }
+  .luxury-top-editorial {
+    top: 1rem;
+    left: 1rem;
+    max-width: 50%;
+  }
+  .luxury-top-title {
+    font-size: 1.3rem;
+  }
+  .luxury-top-sub {
+    font-size: 0.64rem;
+    max-width: 95px;
+  }
+  .luxury-card-quote {
+    top: 1rem;
+    right: 1rem;
+  }
+  .quote-text {
+    font-size: 0.85rem;
+  }
+  .luxury-top-num-only {
+    top: 1rem;
+    left: 1rem;
+  }
+  .luxury-num-light {
+    font-size: 0.85rem;
+  }
+  .luxury-bottom-overlay-box {
+    border-radius: 18px 18px 22px 22px;
+    padding: 0.8rem 1rem 0.95rem 1rem;
+  }
+  .luxury-overlay-kicker {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.15rem;
+  }
+  .luxury-overlay-brand {
+    font-size: 1.45rem;
+  }
+  .luxury-overlay-desc {
+    font-size: 0.68rem;
+    margin-bottom: 0.65rem;
+  }
+  .luxury-overlay-btn-pill {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+  .luxury-circle-arrow-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .luxury-arrow-svg-dark {
+    width: 14px;
+    height: 14px;
+  }
 }
 
 /* Animations */
