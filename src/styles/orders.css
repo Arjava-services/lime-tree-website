@@ -1,0 +1,382 @@
+/* Order History Page Styles (extracted verbatim from orders.html) */
+.orders-hero {
+  background: transparent !important;
+  color: var(--color-primary);
+  padding: 3.5rem 0 3rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: none !important;
+}
+.orders-hero::before {
+  display: none !important;
+}
+.orders-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.orders-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-top: 2rem;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-leaf-border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.orders-stat-item strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+}
+.orders-stat-item span {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Filter & Search Controls */
+.order-history-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.order-filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.order-filter-pill {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.order-filter-pill:hover,
+.order-filter-pill.active {
+  background: var(--color-btn-primary);
+  border-color: var(--color-btn-primary);
+  color: #FFFFFF;
+}
+.order-search-box {
+  position: relative;
+  min-width: 280px;
+  flex: 1;
+  max-width: 360px;
+}
+.order-search-box input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 2.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-input);
+  color: var(--color-text-main);
+  font-size: 0.88rem;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+.order-search-box input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(27, 77, 50, 0.15);
+}
+.order-search-box .search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Order Card */
+.order-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.order-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-leaf-green);
+}
+.order-card-header {
+  background: var(--color-bg-base);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.2rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.order-meta-group {
+  display: flex;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.order-meta-item strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--color-primary-dark);
+}
+.order-meta-item span {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.order-card-body {
+  padding: 1.6rem;
+}
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  gap: 1.2rem;
+}
+.order-item-row:last-child {
+  border-bottom: none;
+}
+.order-item-info {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.order-item-thumb {
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.order-item-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin-bottom: 0.2rem;
+}
+.order-item-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.order-item-price {
+  text-align: right;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+}
+
+/* Logistics & Address Strip */
+.order-logistics-strip {
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.86rem;
+}
+
+/* Tracking Stepper */
+.order-tracking-drawer {
+  display: none;
+  background: var(--color-bg-base);
+  border-top: 1px dashed var(--color-border);
+  padding: 1.8rem 1.6rem;
+}
+.order-tracking-drawer.active {
+  display: block;
+}
+.tracking-stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 2rem 0 1.5rem 0;
+}
+.tracking-stepper-line {
+  position: absolute;
+  top: 18px;
+  left: 30px;
+  right: 30px;
+  height: 4px;
+  background: var(--color-border);
+  z-index: 1;
+  border-radius: 2px;
+}
+.tracking-stepper-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #143B26 0%, #1B4D32 100%);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.tracking-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+.step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  border: 3px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 0.6rem;
+  transition: all var(--transition-fast);
+}
+.tracking-step.completed .step-circle {
+  background: var(--color-btn-primary);
+  border-color: var(--color-btn-primary);
+  color: #FFFFFF;
+}
+.tracking-step.current .step-circle {
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(27, 77, 50, 0.2);
+}
+.step-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.tracking-step.completed .step-label,
+.tracking-step.current .step-label {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+/* Card Footer Actions */
+.order-card-footer {
+  background: var(--color-bg-surface);
+  padding: 1.1rem 1.6rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.order-actions-left {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.order-actions-right {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Return Form Accordion */
+.return-form-drawer {
+  display: none;
+  background: var(--color-bg-surface);
+  border-top: 1px dashed var(--color-leaf-border);
+  padding: 1.6rem;
+}
+.return-form-drawer.active {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .orders-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  .order-meta-group {
+    gap: 1rem;
+  }
+  .order-card-header,
+  .order-card-body,
+  .order-logistics-strip,
+  .order-card-footer {
+    padding: 1rem 1.1rem;
+  }
+  .order-item-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .order-item-price {
+    align-self: flex-end;
+  }
+  .tracking-stepper {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .step-label {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .orders-hero {
+    padding: 2.2rem 0 1.8rem 0;
+  }
+  .orders-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+  .orders-stat-item strong {
+    font-size: 1.25rem;
+  }
+  .orders-stat-item span {
+    font-size: 0.72rem;
+  }
+  .order-card-header,
+  .order-card-body,
+  .order-logistics-strip,
+  .order-card-footer,
+  .return-form-drawer {
+    padding: 0.85rem;
+  }
+  .order-actions-left,
+  .order-actions-right {
+    width: 100%;
+  }
+  .order-actions-left .btn,
+  .order-actions-right .btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+}

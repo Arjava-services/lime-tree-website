@@ -1,51 +1,21 @@
 {
-<<<<<<< HEAD
-  "name": "limetree-ecommerce",
+  "name": "limetree-website",
+  "private": true,
   "version": "1.0.0",
-  "description": "LIMETREE - Premium Multi-Business E-Commerce Platform (Riyaa Trends, Glow Home, Earkart)",
-  "main": "server.js",
+  "description": "LIMETREE — Multi-Business Luxury E-Commerce Platform (React + Vite)",
+  "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "node --test tests/*.test.js"
-=======
-  "name": "limetree",
-  "version": "1.0.0",
-  "description": "LimeTree - Curated Lifestyle Marketplace (Riyaa Trends, Glow Home, Earkart)",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
->>>>>>> origin/main
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [
-    "limetree",
-    "ecommerce",
-<<<<<<< HEAD
-    "multi-business",
-    "riyaa-trends",
-    "glow-home",
-    "earkart",
-    "vanilla-js"
-  ],
-  "author": "Limetree Team",
-  "license": "ISC",
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^18.0.10",
-    "express": "^4.21.2",
-    "nodemailer": "^10.6.3",
-    "sharp": "^0.35.5"
-=======
-    "riyaa-trends",
-    "glow-home",
-    "earkart"
-  ],
-  "author": "LimeTree",
-  "license": "ISC",
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.21.2"
->>>>>>> origin/main
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
   }
 }
